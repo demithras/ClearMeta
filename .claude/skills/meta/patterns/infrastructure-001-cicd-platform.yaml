@@ -1,0 +1,59 @@
+# Decision Pattern: CI/CD Platform Selection
+# This pattern records a Comparative META decision for future reference
+
+pattern:
+  id: "infrastructure-001"
+  domain: "Infrastructure"
+  question: "GitHub Actions vs GitLab CI vs Jenkins for company-wide CI/CD"
+  date: "2026-01-21"
+  depth: "comparative"
+  agents_used: ["Selector", "Reader", "Analyst", "Tactician"]
+
+decision:
+  chosen: "GitHub Actions"
+  metascore: 86.5
+  runner_up: "GitLab CI (66.5%)"
+  rejected:
+    - tactic: "GitLab CI"
+      score: 66.5
+      reason: "Repo mirroring from GitHub adds complexity and latency"
+    - tactic: "Jenkins"
+      score: 58.5
+      reason: "Maintenance burden prohibitive for small DevOps team"
+  key_metrics:
+    - "GitHub Integration (30%)"
+    - "Developer Experience (25%)"
+    - "Self-Hosted Capability (20%)"
+  deciding_factor: "Native GitHub integration eliminates context-switching for 200 developers"
+
+context:
+  constraints:
+    - "GitHub Enterprise already in use for source control"
+    - "Must support self-hosted runners for compliance"
+    - "3-month rollout timeline"
+    - "5-person DevOps team"
+  stakeholders:
+    - "Developers (200): Minimal context-switching"
+    - "DevOps (5): Easy maintenance"
+    - "Security: Audit trails, secret management"
+    - "Management: Cost predictability"
+  pre_conditions:
+    - "Options pre-vetted by IT for security/compliance"
+    - "Budget approved for any option"
+
+outcome:
+  status: "implemented"
+  actual_result: "Successful rollout, high developer satisfaction"
+  surprises: "Self-hosted runner auto-scaling required Kubernetes (actions-runner-controller)"
+  would_change: "Weight 'Kubernetes Requirement' as separate metric if org has no K8s"
+
+learning:
+  insight: "When source control platform is already decided, native CI/CD integration is usually the decisive factor"
+  reusable: true
+  applicable_to:
+    - "Any CI/CD selection where SCM is already decided"
+    - "Platform decisions with existing ecosystem constraints"
+
+mitigations_applied:
+  - weakness: "GitHub Actions self-hosted runner management less mature than Jenkins"
+    mitigation: "Deployed actions-runner-controller for Kubernetes-based auto-scaling"

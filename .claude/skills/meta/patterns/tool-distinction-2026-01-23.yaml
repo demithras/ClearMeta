@@ -1,0 +1,28 @@
+pattern:
+  id: "tool-distinction-001"
+  domain: "Tool Design"
+  question: "How to clarify overlapping tool purposes?"
+  date: "2026-01-23"
+
+context:
+  trigger: "Multiple tools with similar names causing confusion"
+  example: "Task* (state management) vs Task (subagent execution)"
+
+decision:
+  chosen: "Explicit state vs execution distinction in documentation"
+  key_insight: "Task* = board state, Task = worker execution"
+  rejected:
+    - "Rename tools" # Breaking change, not always possible
+    - "Merge into single tool" # Different concerns, should be separate
+
+outcome:
+  status: "validated"
+  actual_result: "Added Session Execution Policy to CLAUDE.md with clear tool table"
+
+learning:
+  insight: "Name overlap requires explicit documentation of scope and persistence boundaries"
+  reusable: true
+  applies_to:
+    - Tool documentation
+    - API design
+    - Skill instructions

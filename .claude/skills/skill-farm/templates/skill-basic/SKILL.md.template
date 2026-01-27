@@ -1,0 +1,81 @@
+---
+name: {{NAME}}
+version: 1.0.0
+description: "{{DESCRIPTION}}"
+allowed-tools: [{{ALLOWED_TOOLS}}]
+lifecycle:
+  status: active
+  created_at: "{{TIMESTAMP}}"
+  superseded_by: null
+history:
+  - version: "1.0.0"
+    date: "{{DATE}}"
+    changes: "Initial release"
+dependencies: []
+---
+
+# {{NAME_TITLE}} Skill
+
+{{DESCRIPTION}}
+
+---
+
+## Usage
+
+```
+/{{NAME}} [arguments]
+```
+
+## Process
+
+1. **Step 1**: Describe what happens first
+2. **Step 2**: Describe the next step
+3. **Step 3**: Final step
+
+---
+
+## Examples
+
+### Basic Usage
+
+```
+/{{NAME}} example-argument
+```
+
+### With Options
+
+```
+/{{NAME}} example --option=value
+```
+
+---
+
+## CLEAR Check (Required Exit)
+
+Every invocation ends with status:
+
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R○ | Next: [action]
+```
+
+### R-Phase Validation
+
+**R✓ requires `/retro`** — do not mark R complete without it (or explicit user skip).
+
+### Consider Opening Issues (Conditional)
+
+When ideas or deferred work emerge:
+
+```
+💡 Consider opening issues:
+  - [Discovered work for future session]
+```
+
+Only show when actionable work was discovered. Tool-agnostic (don't mention specific tracker names).
+
+---
+
+## Notes
+
+- Add any important notes here
+- Include limitations or edge cases

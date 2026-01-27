@@ -1,0 +1,44 @@
+{
+  "name": "{{NAME_TITLE}} Test Suite",
+  "skill": "{{NAME}}",
+  "setup": {
+    "commands": []
+  },
+  "teardown": {
+    "commands": []
+  },
+  "cases": [
+    {
+      "id": "structure-valid",
+      "name": "Skill structure is valid",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "frontmatter_valid" }
+      ]
+    },
+    {
+      "id": "required-fields",
+      "name": "Required frontmatter fields present",
+      "assertions": [
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" }
+      ]
+    },
+    {
+      "id": "version-valid",
+      "name": "Version is valid semver",
+      "assertions": [
+        { "type": "version_semver" }
+      ]
+    },
+    {
+      "id": "lifecycle-valid",
+      "name": "Lifecycle status is valid",
+      "assertions": [
+        { "type": "has_field", "field": "lifecycle.status" },
+        { "type": "field_matches", "field": "lifecycle.status", "pattern": "^(active|deprecated|archived)$" }
+      ]
+    }
+  ]
+}

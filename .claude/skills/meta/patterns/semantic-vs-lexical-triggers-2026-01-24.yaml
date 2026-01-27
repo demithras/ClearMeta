@@ -1,0 +1,44 @@
+pattern:
+  id: "ax-semantic-001"
+  domain: "AX Design / Skill Invocation"
+  question: "How should agents evaluate when to invoke skills — by keywords or semantics?"
+  date: "2026-01-24"
+  source: "/meta analysis of /clarify auto-invocation (meta-lje)"
+
+problem:
+  description: "Keyword-based triggers fail across languages and synonyms"
+  example: "'build, implement, create' doesn't match 'сделай', 'построй', 'придумай'"
+  root_cause: "Lexical matching is language-dependent and incomplete"
+
+decision:
+  chosen: "Semantic evaluation — agent assesses meaning, not words"
+  rejected:
+    - "Keyword list (fragile, language-dependent)"
+    - "Extensive synonym mapping (maintenance burden)"
+  key_insight: "Claude already understands intent across languages — leverage that"
+
+solution:
+  pattern: |
+    INVOKE skill when:
+      → I (agent) detect [semantic condition]
+
+    NOT when:
+      → Input contains [keyword1] OR [keyword2]...
+  example:
+    before: "Invoke when: task uses 'build', 'implement', 'create', 'design'"
+    after: "Invoke when: multiple valid interpretations exist"
+  components:
+    - what: "Semantic condition (agent evaluates meaning)"
+    - why: "Language-agnostic, works with synonyms"
+
+outcome:
+  status: "validated"
+  applied_to: "/clarify v1.6.0, CLAUDE.md Clarification Protocol"
+
+learning:
+  insight: "Meaning-based rules beat keyword matching for multi-language agent systems"
+  reusable: true
+  applies_to:
+    - "All skill invocation triggers"
+    - "MCP tool descriptions"
+    - "Any agent decision logic"

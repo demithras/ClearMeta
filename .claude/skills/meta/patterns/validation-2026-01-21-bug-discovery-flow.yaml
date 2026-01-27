@@ -1,0 +1,27 @@
+pattern:
+  id: "validation-001"
+  domain: "Skill Validation"
+  question: "How does validation lead to improvement?"
+  date: "2026-01-21"
+
+decision:
+  chosen: "Systematic validation with real scenarios"
+  key_insight: "Validation naturally surfaces bugs and feature ideas"
+
+flow:
+  1_validate: "Test each feature against checklist"
+  2_discover: "Bugs emerge from edge cases (e.g., missing assignee)"
+  3_ideate: "Real usage sparks feature ideas (e.g., thread types)"
+  4_capture: "Log bugs/features immediately as beads issues"
+
+outcome:
+  status: "validated"
+  actual_result: "1 bug + 1 feature logged during /workflow validation"
+
+learning:
+  insight: "Validation is not just pass/fail - it's a discovery process"
+  reusable: true
+  applies_to:
+    - "Skill development"
+    - "Feature testing"
+    - "QA workflows"

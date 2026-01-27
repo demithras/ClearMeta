@@ -1,0 +1,30 @@
+pattern:
+  id: "skill-design-001"
+  domain: "Skill Design"
+  question: "How should exit checks be framed?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Question-to-Answer framing"
+  key_insight: "Exit checks should answer a real question, not just be checklists"
+
+context:
+  trigger: "Strengthening CLEAR Check in /meta skill"
+  before: "CLEAR Check was a checklist of phases (C ✓, L ✓, E ✓...)"
+  after: "CLEAR Check answers: 'Are we ready to /clear? What do we risk losing?'"
+
+outcome:
+  status: "validated"
+  actual_result: "Makes the purpose immediately obvious; ties abstract phases to concrete session safety"
+
+learning:
+  insight: "Framing as a question forces the check to have a purpose beyond box-ticking"
+  reusable: true
+  applies_to:
+    - "Any skill exit pattern"
+    - "Session close protocols"
+    - "Definition of Done criteria"
+
+related:
+  - "/meta v2.9.0 CLEAR Check"
+  - "/skill-farming CLEAR Check"

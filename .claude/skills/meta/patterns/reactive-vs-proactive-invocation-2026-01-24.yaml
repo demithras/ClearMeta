@@ -1,0 +1,47 @@
+pattern:
+  id: "ax-invocation-001"
+  domain: "AX Design / Skill Invocation"
+  question: "What's the difference between reactive and proactive skill invocation?"
+  date: "2026-01-24"
+  source: "/meta analysis of /clarify auto-invocation (meta-lje)"
+
+problem:
+  description: "Confusion between user-triggered and agent-decided invocation"
+  example: "'Invoke when: user says let me explain' is reactive; 'Invoke when: ambiguity detected' is proactive"
+  root_cause: "Two different mechanisms conflated"
+
+decision:
+  chosen: "Distinguish reactive (user triggers) from proactive (agent decides)"
+  key_insight: "Different triggers require different implementation strategies"
+
+solution:
+  pattern: |
+    REACTIVE invocation:
+      → Triggered by user speech patterns
+      → 'Invoke when:' in description is sufficient
+      → Example: "user says 'let me explain'"
+
+    PROACTIVE invocation:
+      → Agent evaluates internal state and decides
+      → Requires CLAUDE.md directive (or equivalent authority)
+      → Example: "agent detects multiple interpretations"
+  comparison:
+    reactive:
+      trigger: "User observable behavior"
+      mechanism: "Description field pattern matching"
+      example: "'let me explain', 'can you help with'"
+    proactive:
+      trigger: "Agent internal evaluation"
+      mechanism: "CLAUDE.md directive + semantic criteria"
+      example: "multiple interpretations exist"
+
+outcome:
+  status: "validated"
+  applied_to: "/clarify proactive invocation via CLAUDE.md"
+
+learning:
+  insight: "Reactive = user triggers (description sufficient). Proactive = agent decides (needs directive)."
+  reusable: true
+  applies_to:
+    - "Skill invocation design"
+    - "Understanding when 'Invoke when:' is enough vs needs escalation"

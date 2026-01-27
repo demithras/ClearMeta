@@ -1,0 +1,29 @@
+pattern:
+  id: "ax-pseudocode-001"
+  domain: "AX (Agent Experience)"
+  question: "How to make skill instructions deterministic for agents?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Pseudocode in Agent Execution Guide"
+  alternatives:
+    - "Prose descriptions"
+    - "Flowcharts/diagrams"
+    - "Example-based learning"
+  key_insight: "Agents execute pseudocode mechanically; prose requires interpretation"
+
+outcome:
+  status: "hypothesis"
+  actual_result: "Implemented in /meta v2.17.0 — effectiveness TBD"
+
+learning:
+  insight: |
+    Pseudocode as executable specification:
+    - IF/ELSE branching for deterministic paths
+    - SPAWN calls for subagent orchestration
+    - CHECKPOINT markers for phase gates
+    - ERROR recovery for failure handling
+
+    Pattern: Precise enough for agents to execute, readable enough for humans to review.
+  reusable: true
+  propagate_to: ["/clarify", "/next", "/retro", "/skill-check", "/skill-farm"]

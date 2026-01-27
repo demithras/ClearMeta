@@ -1,0 +1,112 @@
+{
+  "skill": "retro",
+  "version": "2.1.0",
+  "tests": [
+    {
+      "id": "auto-collection-skills",
+      "name": "Auto-collect skills from session",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["Session Summary", "skills"],
+        "behavior": "Scans conversation for <command-name> tags and state blocks"
+      }
+    },
+    {
+      "id": "auto-collection-agents",
+      "name": "Auto-collect agents from session",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["agents"],
+        "behavior": "Scans conversation for Task tool calls"
+      }
+    },
+    {
+      "id": "skill-evaluation-gaps",
+      "name": "Evaluate skill gaps",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["Skill Evaluation", "Gaps"],
+        "behavior": "Identifies missing skills from friction patterns"
+      }
+    },
+    {
+      "id": "skill-evaluation-friction",
+      "name": "Evaluate skill friction",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["Friction"],
+        "behavior": "Identifies skills that caused problems"
+      }
+    },
+    {
+      "id": "agent-evaluation",
+      "name": "Evaluate agent effectiveness",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["Agent Evaluation"],
+        "behavior": "Analyzes skill needs, missing agents, orchestration"
+      }
+    },
+    {
+      "id": "beads-issue-creation",
+      "name": "Create beads issues for improvements",
+      "input": "/retro",
+      "precondition": "skill gaps or friction identified",
+      "expected": {
+        "runs_command": "bd create",
+        "output_contains": ["Issues Created"]
+      }
+    },
+    {
+      "id": "quick-mode",
+      "name": "Quick mode skips user prompts",
+      "input": "/retro --quick",
+      "expected": {
+        "behavior": "No AskUserQuestion calls",
+        "output_contains": ["Auto-collected"]
+      }
+    },
+    {
+      "id": "verbose-mode",
+      "name": "Verbose mode shows raw data",
+      "input": "/retro --verbose",
+      "expected": {
+        "output_contains": ["collected_data"]
+      }
+    },
+    {
+      "id": "specific-issue",
+      "name": "Focus on specific issue",
+      "input": "/retro meta-xyz",
+      "expected": {
+        "runs_command": "bd show meta-xyz",
+        "behavior": "Scopes analysis to work related to that issue"
+      }
+    },
+    {
+      "id": "clear-check",
+      "name": "Ends with CLEAR check",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["CLEAR:", "R✓"]
+      }
+    },
+    {
+      "id": "skill-farm-handoff",
+      "name": "Signals handoff to skill-farm",
+      "input": "/retro",
+      "precondition": "issues created",
+      "expected": {
+        "output_contains": ["/skill-farm can process"]
+      }
+    },
+    {
+      "id": "ax-state-block",
+      "name": "Outputs AX state block",
+      "input": "/retro",
+      "expected": {
+        "output_contains": ["<!-- retro:state", "/retro:state -->"]
+      }
+    }
+  ]
+}

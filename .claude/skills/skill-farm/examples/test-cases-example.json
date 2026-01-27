@@ -1,0 +1,247 @@
+{
+  "name": "Example Skill Test Suite",
+  "skill": "example-skill",
+  "description": "This file demonstrates the test case format for Claude Code skill testing. Copy and modify for your own skills.",
+
+  "cases": [
+    {
+      "id": "structure-basic",
+      "name": "Basic structure validation",
+      "description": "Verify the minimal required structure exists",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "target": "SKILL.md",
+          "_comment": "Every skill must have a SKILL.md file"
+        },
+        {
+          "type": "frontmatter_valid",
+          "_comment": "SKILL.md must have valid YAML frontmatter"
+        }
+      ]
+    },
+
+    {
+      "id": "structure-complete",
+      "name": "Complete structure validation",
+      "description": "Verify all expected directories and files exist",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "dir_exists", "target": "references" },
+        { "type": "dir_exists", "target": "examples" },
+        { "type": "file_exists", "target": "tests.json" }
+      ]
+    },
+
+    {
+      "id": "frontmatter-required",
+      "name": "Required frontmatter fields",
+      "description": "Verify all required fields are present in frontmatter",
+      "assertions": [
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" }
+      ]
+    },
+
+    {
+      "id": "frontmatter-lifecycle",
+      "name": "Lifecycle fields present",
+      "description": "Verify lifecycle management fields exist",
+      "assertions": [
+        { "type": "has_field", "field": "lifecycle.status" },
+        { "type": "has_field", "field": "lifecycle.created_at" }
+      ]
+    },
+
+    {
+      "id": "name-format",
+      "name": "Name follows conventions",
+      "description": "Verify skill name is kebab-case",
+      "assertions": [
+        {
+          "type": "field_matches",
+          "field": "name",
+          "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$|^[a-z]$",
+          "_comment": "Name should be kebab-case (lowercase with hyphens)"
+        }
+      ]
+    },
+
+    {
+      "id": "name-specific",
+      "name": "Name matches expected value",
+      "description": "Verify name matches the skill directory name",
+      "assertions": [
+        {
+          "type": "field_equals",
+          "field": "name",
+          "value": "example-skill",
+          "_comment": "Replace 'example-skill' with your actual skill name"
+        }
+      ]
+    },
+
+    {
+      "id": "version-format",
+      "name": "Version is valid semver",
+      "description": "Verify version follows semantic versioning",
+      "assertions": [
+        { "type": "version_semver" },
+        {
+          "type": "field_matches",
+          "field": "version",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      ]
+    },
+
+    {
+      "id": "version-minimum",
+      "name": "Version meets minimum requirement",
+      "description": "Verify version is at least 1.0.0",
+      "assertions": [
+        {
+          "type": "version_gte",
+          "value": "1.0.0",
+          "_comment": "Production skills should be at least v1.0.0"
+        }
+      ]
+    },
+
+    {
+      "id": "status-active",
+      "name": "Skill is active",
+      "description": "Verify skill is in active state",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" }
+      ]
+    },
+
+    {
+      "id": "status-valid",
+      "name": "Status is valid value",
+      "description": "Verify status is one of the allowed values",
+      "assertions": [
+        {
+          "type": "field_matches",
+          "field": "lifecycle.status",
+          "pattern": "^(active|deprecated|archived)$"
+        }
+      ]
+    },
+
+    {
+      "id": "tools-read-only",
+      "name": "Read-only skill has appropriate tools",
+      "description": "Example: A read-only skill should have Read but not Write/Edit",
+      "skip": true,
+      "_skip_reason": "Enable this test for read-only skills",
+      "assertions": [
+        { "type": "has_tool", "value": "Read" },
+        { "type": "has_tool", "value": "Glob" },
+        { "type": "has_tool", "value": "Grep" },
+        {
+          "type": "excludes_tool",
+          "value": "Write",
+          "message": "Read-only skills should not have Write access"
+        },
+        {
+          "type": "excludes_tool",
+          "value": "Edit",
+          "message": "Read-only skills should not have Edit access"
+        }
+      ]
+    },
+
+    {
+      "id": "tools-full-access",
+      "name": "Full-access skill has required tools",
+      "description": "Example: A skill that modifies files needs Write/Edit",
+      "skip": true,
+      "_skip_reason": "Enable this test for skills that modify files",
+      "assertions": [
+        { "type": "has_tool", "value": "Read" },
+        { "type": "has_tool", "value": "Write" },
+        { "type": "has_tool", "value": "Edit" },
+        { "type": "has_tool", "value": "Bash" }
+      ]
+    },
+
+    {
+      "id": "content-usage",
+      "name": "Documentation has usage section",
+      "description": "Verify SKILL.md contains usage documentation",
+      "assertions": [
+        { "type": "content_contains", "text": "## Usage" },
+        { "type": "content_contains", "text": "## Example" }
+      ]
+    },
+
+    {
+      "id": "content-no-placeholders",
+      "name": "No template placeholders",
+      "description": "Verify all template placeholders have been replaced",
+      "assertions": [
+        { "type": "content_not_contains", "text": "{{NAME}}" },
+        { "type": "content_not_contains", "text": "{{DESCRIPTION}}" },
+        { "type": "content_not_contains", "text": "{{TIMESTAMP}}" }
+      ]
+    },
+
+    {
+      "id": "content-no-todos",
+      "name": "No TODO markers",
+      "description": "Verify skill is complete without TODO markers",
+      "assertions": [
+        { "type": "content_not_contains", "text": "TODO" },
+        { "type": "content_not_contains", "text": "FIXME" },
+        { "type": "content_not_contains", "text": "XXX" }
+      ]
+    },
+
+    {
+      "id": "content-has-sections",
+      "name": "Required documentation sections",
+      "description": "Verify standard documentation sections exist",
+      "assertions": [
+        {
+          "type": "content_matches",
+          "pattern": "^#\\s+.*Skill",
+          "_comment": "Should have a main heading with 'Skill'"
+        },
+        { "type": "content_contains", "text": "---" }
+      ]
+    },
+
+    {
+      "id": "history-present",
+      "name": "Version history exists",
+      "description": "Verify changelog/history section exists",
+      "assertions": [
+        { "type": "has_field", "field": "history" }
+      ]
+    },
+
+    {
+      "id": "optional-reference-exists",
+      "name": "Reference documentation exists",
+      "description": "Check for optional reference files",
+      "skip": true,
+      "_skip_reason": "Enable if your skill has reference docs",
+      "assertions": [
+        { "type": "file_exists", "target": "references/guide.md" }
+      ]
+    }
+  ],
+
+  "_notes": [
+    "This is an example test file showing various assertion patterns.",
+    "Copy this file to your skill directory as tests.json.",
+    "Remove or modify tests based on your skill's requirements.",
+    "Tests marked with 'skip: true' are disabled by default.",
+    "Remove _comment and _notes fields in production - they're for documentation only."
+  ]
+}

@@ -1,0 +1,32 @@
+pattern:
+  id: "workflow-epic-hygiene"
+  domain: "Workflow Design"
+  question: "How to keep epics lean and avoid obsolete blockers?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Periodic epic review with deep analysis"
+  key_insight: "Blockers can become obsolete as work progresses elsewhere. Regular review catches this."
+
+process:
+  trigger: "Before starting major epic work OR when epic feels stuck"
+  steps:
+    - "List all blocking issues (bd show <epic>)"
+    - "For each blocker: Is it still needed? Already delivered elsewhere?"
+    - "Close obsolete blockers with reason"
+    - "Update epic description to reflect current scope"
+    - "Re-evaluate priority of remaining work"
+
+anti_patterns:
+  - "Assuming all blockers are still valid"
+  - "Never reviewing epic scope after initial creation"
+  - "Keeping issues open 'just in case'"
+
+outcome:
+  status: "validated"
+  actual_result: "Closed 3/10 blockers as obsolete, reduced v1.0 scope significantly"
+
+learning:
+  insight: "Epic blockers rot faster than code — review them regularly"
+  reusable: true
+  applies_to: ["epic management", "roadmap planning", "backlog grooming"]

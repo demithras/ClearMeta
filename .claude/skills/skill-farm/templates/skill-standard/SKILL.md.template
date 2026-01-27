@@ -1,0 +1,145 @@
+---
+name: {{NAME}}
+version: 1.0.0
+description: "{{DESCRIPTION}}"
+allowed-tools: [{{ALLOWED_TOOLS}}]
+lifecycle:
+  status: active
+  created_at: "{{TIMESTAMP}}"
+  superseded_by: null
+history:
+  - version: "1.0.0"
+    date: "{{DATE}}"
+    changes: "Initial release"
+dependencies: []
+---
+
+# {{NAME_TITLE}} Skill
+
+{{DESCRIPTION}}
+
+---
+
+## Overview
+
+Provide a brief overview of what this skill does and why it's useful.
+
+---
+
+## Commands
+
+| Command | Purpose |
+|---------|---------|
+| `/{{NAME}} <action>` | Primary action |
+| `/{{NAME}} --help` | Show help |
+
+---
+
+## Usage
+
+### Basic Syntax
+
+```
+/{{NAME}} <required-arg> [optional-arg] [--flag]
+```
+
+### Parameters
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `<required-arg>` | Yes | Description of required argument |
+| `[optional-arg]` | No | Description of optional argument |
+| `--flag` | No | Description of flag |
+
+---
+
+## Process
+
+1. **Parse input**: Extract arguments and flags
+2. **Validate**: Check requirements are met
+3. **Execute**: Perform the main operation
+4. **Report**: Output results to user
+
+---
+
+## Examples
+
+### Example 1: Basic Usage
+
+```
+/{{NAME}} my-input
+```
+
+**Result**: Description of what happens.
+
+### Example 2: With Options
+
+```
+/{{NAME}} my-input --verbose
+```
+
+**Result**: Description of verbose output.
+
+---
+
+## Error Handling
+
+| Error | Cause | Resolution |
+|-------|-------|------------|
+| Missing argument | Required arg not provided | Provide the required argument |
+| Invalid input | Input format incorrect | Check input format |
+
+---
+
+## CLEAR Check (Required Exit)
+
+Every invocation ends with a CLEAR status check:
+
+### Compact Format (Default)
+
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R○ | Next: [action]
+```
+
+### R-Phase Validation Rule
+
+**R✓ requires `/retro` to have been invoked** — do not mark R complete without it.
+
+| Condition | R Status |
+|-----------|----------|
+| `/retro` was run | R✓ |
+| User explicitly skipped | R✓ |
+| Neither | **R○** |
+
+### Consider Opening Issues (Conditional)
+
+When ideas, enhancements, or deferred work emerge:
+
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R✓ | Next: session complete
+
+💡 Consider opening issues:
+  - [Discovered work for future session]
+  - [Pattern worth extracting]
+```
+
+**Rules**:
+- Only show when actionable future work was discovered
+- Tool-agnostic: don't mention specific tracker names
+- User can say "open these" or ignore
+- Omit entirely if nothing to suggest
+
+---
+
+## Reference
+
+For detailed documentation, see:
+- `references/` - Additional reference materials
+- `examples/` - Example use cases
+
+---
+
+## Notes
+
+- Important note 1
+- Important note 2

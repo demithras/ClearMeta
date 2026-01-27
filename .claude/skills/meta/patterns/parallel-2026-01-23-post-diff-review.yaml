@@ -1,0 +1,23 @@
+pattern:
+  id: "parallel-001"
+  domain: "Parallel Execution"
+  question: "How to maintain visibility when using parallel agents?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Post-parallel git diff review"
+  key_insight: "Task tool returns summaries, not live diffs — user misses actual changes"
+
+outcome:
+  status: "validated"
+  actual_result: "User confirmed they didn't see results until git diff was shown"
+
+learning:
+  insight: "After parallel Task agents complete, run `git diff <before>..<after>` to show actual changes for user review"
+  reusable: true
+  trigger: "Any parallel agent execution that modifies files"
+  implementation: |
+    1. Note commit hash before parallel work: `git rev-parse HEAD`
+    2. Run parallel agents via Task tool
+    3. After completion, show diff: `git diff <before>..HEAD`
+    4. Or show commit: `git show --stat` for summary

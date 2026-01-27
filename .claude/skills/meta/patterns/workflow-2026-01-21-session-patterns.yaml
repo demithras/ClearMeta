@@ -1,0 +1,55 @@
+session:
+  date: "2026-01-21"
+  tasks_completed: 9
+  chains_completed: 2
+  skills_created: [workflow, retro]
+
+patterns:
+  - id: "dep-001"
+    name: "Output→Input Dependencies"
+    domain: "Task Management"
+    insight: "If Task A produces something Task B needs, A blocks B"
+    examples:
+      - "Design → Implement (implement needs the design)"
+      - "Implement → Test (test needs the code)"
+      - "Build → Deploy (deploy needs the artifact)"
+    detection:
+      output_signals: ["create", "build", "implement", "design", "write"]
+      input_signals: ["test", "validate", "deploy", "refactor", "based on"]
+    reusable: true
+
+  - id: "mvp-001"
+    name: "MVP + Iterate"
+    domain: "Skill Design"
+    insight: "Build core value first, defer complexity until proven necessary"
+    example: "/workflow started with 6 features, MVP shipped 3 (bulk create, deps, commands)"
+    anti_pattern: "Building session hooks before validating core bulk creation works"
+    trigger: "When spec scores <70%, cut scope rather than add features"
+    reusable: true
+
+  - id: "validate-001"
+    name: "Validation Issues as Gates"
+    domain: "Quality Assurance"
+    insight: "Create [Validate] issues for human checks — makes gaps visible and trackable"
+    workflow:
+      - "Skill created → auto-create [Validate] issue"
+      - "Human tests skill in real use"
+      - "Close issue with validation notes"
+      - "Usage becomes proof of quality"
+    benefit: "Turns 'pending human validation' from invisible state into explicit tracked work"
+    reusable: true
+
+learnings:
+  worked_well:
+    - "Parallel protagonist work (human validates while Claude designs)"
+    - "Dependency chains auto-unblock as work completes"
+    - "/meta analysis improves specs (68% → 85%)"
+    - "Iterative design allows pivots without sunk cost"
+
+  harder_than_expected:
+    - "Scope creep: GTD → Epic Stories → /workflow (3 pivots before landing)"
+    - "Lesson: Ask clarifying questions earlier to avoid rework"
+
+  would_do_differently:
+    - "Use /meta sooner on initial GTD spec to catch over-engineering"
+    - "Establish core value prop before exploring gamification"

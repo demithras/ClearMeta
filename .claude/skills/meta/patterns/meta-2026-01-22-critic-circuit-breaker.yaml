@@ -1,0 +1,22 @@
+pattern:
+  id: "meta-001"
+  domain: "META Analysis"
+  question: "When should Critic agent run in /meta?"
+  date: "2026-01-22"
+
+decision:
+  chosen: "Always run Critic on top-scoring tactic in Deep META"
+  key_insight: "High scores can mask flawed assumptions"
+
+outcome:
+  status: "validated"
+  actual_result: "Critic dropped Hierarchical Restructure from 79.5% to 62.0% (-17.5%)"
+  surprise: "Runner-up (Conflict Resolution 73.50%) became winner after critique"
+
+learning:
+  insight: "Critic-as-circuit-breaker: A 10%+ drop signals the tactic is solving the wrong problem"
+  reusable: true
+  applies_to:
+    - Deep META with close scores (<10% gap)
+    - High-stakes architectural decisions
+    - Any recommendation based on untested assumptions

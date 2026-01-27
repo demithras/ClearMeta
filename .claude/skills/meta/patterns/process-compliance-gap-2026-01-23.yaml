@@ -1,0 +1,30 @@
+pattern:
+  id: "process-compliance-001"
+  domain: "Workflow / Agent Behavior"
+  question: "What happens when agents skip workflow skills?"
+  date: "2026-01-23"
+  source: "Session retro: /clarify improvement without /skill-farm"
+
+problem:
+  description: "Agent completed task correctly but skipped the workflow skill (/skill-farm)"
+  consequence: "Missed AX scorecard check, missed R-phase enforcement, no structured /retro"
+  detected_by: "User noticed workflow wasn't followed"
+
+decision:
+  chosen: "Skills must have explicit 'Invoke when:' triggers for auto-invocation"
+  related_pattern: "ax-trigger-001"
+  key_insight: "Process skills need the same trigger discipline as action skills"
+
+outcome:
+  status: "validated"
+  trigger: "User asked 'did we use /skill-farm?'"
+  fix_applied: "Added 'Invoke when:' to /skill-farm description"
+
+learning:
+  insight: "Skipping workflow skills loses guardrails (AX checks, R-phase, retro prompts)"
+  anti_pattern: "Direct editing when a workflow skill exists for that task type"
+  mitigation: "Ensure workflow skills have clear triggers; model should recognize task type → skill mapping"
+  reusable: true
+  applies_to:
+    - "Any meta/workflow skill (skill-farm, clearing, etc.)"
+    - "Process automation where guardrails matter"

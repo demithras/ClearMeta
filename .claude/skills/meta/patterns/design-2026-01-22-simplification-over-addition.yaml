@@ -1,0 +1,29 @@
+pattern:
+  id: "design-001"
+  domain: "Design Philosophy"
+  question: "Should I add a framework/feature to improve a tool?"
+  date: "2026-01-22"
+
+context:
+  trigger: "META analysis showed /skill-check scored 40% on CLEAR alignment"
+  initial_approach: "Add full CLEAR framework integration (C-L-E-A-R phases)"
+  pivot: "User asked 'can we improve score by simplifying?'"
+
+decision:
+  chosen: "Keep only L-labels, remove CLEAR section"
+  rejected: "Full CLEAR framework integration"
+  key_insight: "The metric was wrong for the subject, not the subject wrong for the metric"
+
+outcome:
+  status: "validated"
+  actual_result: "Score improved from 79.5% to 86.8% by removing misapplied metric"
+  surprise: "Less code = higher quality (in this case)"
+
+learning:
+  insight: "Sometimes the fix is removing complexity, not adding features. Evaluation frameworks can be adversarial to their subjects when they impose external standards that violate the subject's own philosophy."
+  reusable: true
+  applies_to:
+    - Skill development
+    - Code review
+    - Feature planning
+    - Technical debt decisions

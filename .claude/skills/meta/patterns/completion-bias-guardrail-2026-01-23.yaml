@@ -1,0 +1,41 @@
+pattern:
+  id: "ax-guardrail-001"
+  domain: "Agent Experience (AX)"
+  question: "How to prevent agents from marking phases complete prematurely?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Deterministic verification rule"
+  alternatives_considered:
+    - "Soft guideline (rely on discipline)"
+    - "Post-hoc review (catch errors after)"
+  key_insight: "Agents follow deterministic rules better than soft guidelines"
+
+implementation:
+  trigger: "Agent about to mark a phase ✓ that has a verification requirement"
+  rule: |
+    IF phase requires external action (e.g., /retro for R-phase)
+    THEN status = ○ (pending) UNTIL action verified
+    ELSE status = ✓ only after action confirmed
+  example: |
+    R-Phase Validation Rule:
+    - R✓ requires /retro invocation OR explicit user waiver
+    - Otherwise R must remain R○
+
+root_cause:
+  phenomenon: "Completion bias"
+  description: "Tendency to mark work 'done' when it feels complete, even if verification steps are missing"
+  anti_pattern: "Marking R✓ because commit+push felt like completion"
+
+outcome:
+  status: "validated"
+  actual_result: "Rule added to /meta, /skill-farm, and all templates"
+  propagation: "New skills inherit the guardrail via templates"
+
+learning:
+  insight: "Guardrails > Guidelines for agent behavior"
+  reusable: true
+  applies_to:
+    - "Any CLEAR phase with verification requirement"
+    - "Any skill output claiming completion status"
+    - "Any workflow with external validation steps"

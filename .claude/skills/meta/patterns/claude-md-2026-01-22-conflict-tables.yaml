@@ -1,0 +1,28 @@
+pattern:
+  id: "claude-md-001"
+  domain: "CLAUDE.md Design"
+  question: "How to handle conflicting instructions in CLAUDE.md?"
+  date: "2026-01-22"
+
+decision:
+  chosen: "Explicit conflict resolution table with precedence rules"
+  alternatives_rejected:
+    - "Visual hierarchy (###, bold, emoji)" # Doesn't guarantee LLM compliance
+    - "Hard/soft tiers" # Creates binary thinking, most rules are contextual
+
+outcome:
+  status: "implemented"
+  actual_result: "Added 'When Principles Conflict' table to ~/CLAUDE.md"
+  file: "~/meta/CLAUDE.home.md"
+
+learning:
+  insight: "Explicit beats implicit: 'When A conflicts with B, B wins because X' outperforms visual emphasis"
+  reusable: true
+  example: |
+    | Conflict | Resolution |
+    |----------|------------|
+    | Skills-First vs Session Protocol | Session Protocol wins. Run bd ready first, reflect after. |
+  applies_to:
+    - Any CLAUDE.md with multiple behavioral directives
+    - System prompts with potential rule conflicts
+    - Multi-priority instruction sets

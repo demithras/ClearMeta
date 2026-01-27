@@ -1,0 +1,29 @@
+pattern:
+  id: "clear-meta-001"
+  domain: "CLEAR Framework"
+  question: "What's the difference between CLEAR and CLEAR META?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "CLEAR = phases exist; CLEAR META = phases optimized for domain"
+  key_insight: |
+    CLEAR defines WHAT happens (C-L-E-A-R phases).
+    META defines HOW WELL it happens (Most Effective Tactics Available).
+    A skill can have CLEAR phases but not be META if those phases aren't
+    executed in their most effective form for the specific domain.
+
+outcome:
+  status: "validated"
+  actual_result: "Applied to skill-check v1.8.0 — added explicit META justification for each phase"
+
+learning:
+  insight: |
+    When documenting CLEAR alignment, don't just map phases — explain WHY
+    each implementation is the most effective for this domain.
+    Example: skill-check's E-phase uses lifecycle-adaptive thresholds
+    (not fixed %) because different skill maturity needs different criteria.
+  reusable: true
+  applies_to:
+    - skill documentation
+    - CLEAR implementation reviews
+    - /skill-check analysis

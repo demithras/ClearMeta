@@ -1,0 +1,180 @@
+{
+  "name": "skill-check Test Suite",
+  "skill": "skill-check",
+  "cases": [
+    {
+      "id": "structure-valid",
+      "name": "Skill structure is valid",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "dir_exists", "target": "examples" },
+        { "type": "dir_exists", "target": "scripts" },
+        { "type": "frontmatter_valid" },
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "version_semver" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" },
+        { "type": "has_field", "field": "lifecycle.status" }
+      ]
+    },
+    {
+      "id": "lifecycle-stable",
+      "name": "Lifecycle indicates stability",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" },
+        { "type": "version_gte", "value": "1.0.0" }
+      ]
+    },
+    {
+      "id": "no-anti-patterns",
+      "name": "No anti-patterns present",
+      "assertions": [
+        { "type": "content_not_contains", "text": "TODO(" },
+        { "type": "content_not_contains", "text": "FIXME" },
+        { "type": "content_not_contains", "text": "HACK" }
+      ]
+    },
+    {
+      "id": "behavioral-output-format",
+      "name": "Analyze output contains expected sections",
+      "input": { "trigger": "/skill-check skill-forge" },
+      "expected": {
+        "output_contains": ["Structure", "Documentation", "Quality", "Integration", "Result:"]
+      }
+    },
+    {
+      "id": "trigger-test",
+      "name": "Trigger phrase matches",
+      "input": { "trigger": "/skill-check my-skill" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-check" }
+      ]
+    },
+    {
+      "id": "no-wildcards",
+      "name": "No wildcard permissions",
+      "assertions": [
+        { "type": "field_not_matches", "field": "allowed-tools", "pattern": "mcp__.*__\\*" }
+      ]
+    },
+    {
+      "id": "has-limitations",
+      "name": "Documents limitations honestly",
+      "assertions": [
+        { "type": "content_contains", "text": "## Limitations" },
+        { "type": "content_contains", "text": "cannot" }
+      ]
+    },
+    {
+      "id": "has-examples",
+      "name": "Has usage examples",
+      "assertions": [
+        { "type": "content_contains", "text": "## Examples" },
+        { "type": "content_contains", "text": "/skill-check" }
+      ]
+    },
+    {
+      "id": "tools-minimal",
+      "name": "Uses minimal tool set",
+      "assertions": [
+        { "type": "has_tool", "value": "Read" },
+        { "type": "has_tool", "value": "Glob" },
+        { "type": "excludes_tool", "value": "Write" },
+        { "type": "excludes_tool", "value": "Edit" }
+      ]
+    },
+    {
+      "id": "recommend-phase",
+      "name": "Documents RECOMMEND phase",
+      "assertions": [
+        { "type": "content_contains", "text": "## 5. RECOMMEND" },
+        { "type": "content_contains", "text": "--recommend" },
+        { "type": "content_contains", "text": "Assertion Vocabulary" },
+        { "type": "content_contains", "text": "AskUserQuestion" }
+      ]
+    },
+    {
+      "id": "recommend-trigger",
+      "name": "RECOMMEND trigger works",
+      "input": { "trigger": "/skill-check my-skill --recommend" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-check.*--recommend" }
+      ]
+    },
+    {
+      "id": "fix-confidence-defined",
+      "name": "Fix Confidence labels are documented",
+      "assertions": [
+        { "type": "content_contains", "text": "Fix Confidence Definitions" },
+        { "type": "content_contains", "text": "**Safe**" },
+        { "type": "content_contains", "text": "**Judgment**" },
+        { "type": "content_contains", "text": "**Enhancement**" }
+      ]
+    },
+    {
+      "id": "two-dimensional-classification",
+      "name": "Uses two-dimensional classification (priority + confidence)",
+      "assertions": [
+        { "type": "content_contains", "text": "Fix:" },
+        { "type": "content_contains", "text": "Priority (High/Medium/Low) indicates *impact*" },
+        { "type": "content_contains", "text": "Fix Confidence" }
+      ]
+    },
+    {
+      "id": "skill-forge-handoff",
+      "name": "Documents skill-forge integration",
+      "assertions": [
+        { "type": "content_contains", "text": "Skill-forge handoff" },
+        { "type": "content_contains", "text": "/skill-farm improve" }
+      ]
+    },
+    {
+      "id": "clear-meta-mapping",
+      "name": "Documents CLEAR META phase mapping",
+      "assertions": [
+        { "type": "content_contains", "text": "## CLEAR META Mapping" },
+        { "type": "content_contains", "text": "Why This Is META" },
+        { "type": "content_contains", "text": "C-META" },
+        { "type": "content_contains", "text": "most effective" }
+      ]
+    },
+    {
+      "id": "ax-state-block-defined",
+      "name": "AX: Hidden state block is documented",
+      "assertions": [
+        { "type": "content_contains", "text": "<!-- skill-check:state" },
+        { "type": "content_contains", "text": "/skill-check:state -->" },
+        { "type": "content_contains", "text": "State Field Definitions" }
+      ]
+    },
+    {
+      "id": "ax-dual-audience",
+      "name": "AX: Documents dual-audience output (UX + AX)",
+      "assertions": [
+        { "type": "content_contains", "text": "Agent Output Templates" },
+        { "type": "content_contains", "text": "**UX (visible)**" },
+        { "type": "content_contains", "text": "**AX (hidden)**" }
+      ]
+    },
+    {
+      "id": "ax-error-handling",
+      "name": "AX: Error handling section with recovery paths",
+      "assertions": [
+        { "type": "content_contains", "text": "## Error Handling" },
+        { "type": "content_contains", "text": "Error Categories" },
+        { "type": "content_contains", "text": "Error State Block" }
+      ]
+    },
+    {
+      "id": "ax-clear-check",
+      "name": "AX: CLEAR Check section with structured output",
+      "assertions": [
+        { "type": "content_contains", "text": "## CLEAR Check (Required Exit)" },
+        { "type": "content_contains", "text": "Compact Format" },
+        { "type": "content_contains", "text": "Hidden State Block" }
+      ]
+    }
+  ]
+}

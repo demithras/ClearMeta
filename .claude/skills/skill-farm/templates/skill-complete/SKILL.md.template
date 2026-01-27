@@ -1,0 +1,280 @@
+---
+name: {{NAME}}
+version: 1.0.0
+description: "{{DESCRIPTION}}"
+allowed-tools: [{{ALLOWED_TOOLS}}]
+lifecycle:
+  status: active
+  created_at: "{{TIMESTAMP}}"
+  superseded_by: null
+  deprecated_at: null
+  archived_at: null
+  deprecation_reason: null
+history:
+  - version: "1.0.0"
+    date: "{{DATE}}"
+    changes: "Initial release"
+dependencies: []
+beads:
+  auto_create: false
+  labels: ["skill-dev"]
+  default_assignee: claude
+---
+
+# {{NAME_TITLE}} Skill
+
+{{DESCRIPTION}}
+
+---
+
+## Overview
+
+Provide a comprehensive overview of this skill:
+
+- **Purpose**: What problem does this skill solve?
+- **Audience**: Who should use this skill?
+- **Prerequisites**: What does the user need before using this?
+
+---
+
+## Quick Start
+
+```bash
+# Basic usage
+/{{NAME}} <argument>
+
+# With common options
+/{{NAME}} <argument> --option=value
+```
+
+---
+
+## Commands
+
+| Command | Purpose | Example |
+|---------|---------|---------|
+| `/{{NAME}} action1` | Primary action | `/{{NAME}} action1 arg` |
+| `/{{NAME}} action2` | Secondary action | `/{{NAME}} action2 --flag` |
+| `/{{NAME}} --help` | Show help | `/{{NAME}} --help` |
+
+---
+
+## Detailed Usage
+
+### Command: `action1`
+
+**Syntax**: `/{{NAME}} action1 <required> [optional] [--flags]`
+
+**Parameters**:
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `<required>` | string | Yes | — | Main input |
+| `[optional]` | string | No | `default` | Optional modifier |
+| `--verbose` | flag | No | false | Enable verbose output |
+| `--dry-run` | flag | No | false | Preview without executing |
+
+**Process**:
+
+1. **Validation**: Input is validated against requirements
+2. **Processing**: Main logic executes
+3. **Output**: Results are formatted and displayed
+
+**Example**:
+
+```bash
+/{{NAME}} action1 my-input --verbose
+```
+
+**Output**:
+```
+Processing: my-input
+Step 1: Validating...
+Step 2: Executing...
+Result: Success
+```
+
+---
+
+### Command: `action2`
+
+**Syntax**: `/{{NAME}} action2 [--option=value]`
+
+**Parameters**:
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `--option` | string | No | `default` | Configuration option |
+
+---
+
+## Configuration
+
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `{{NAME_UPPER}}_CONFIG` | Path to config file | `~/.config/{{NAME}}` |
+
+### Config File
+
+```yaml
+# ~/.config/{{NAME}}/config.yaml
+setting1: value1
+setting2: value2
+```
+
+---
+
+## Error Handling
+
+### Common Errors
+
+| Error Code | Message | Cause | Resolution |
+|------------|---------|-------|------------|
+| E001 | Missing required argument | Argument not provided | Provide the required argument |
+| E002 | Invalid input format | Input doesn't match expected pattern | Check input format in docs |
+| E003 | Permission denied | Insufficient permissions | Check file/directory permissions |
+
+### Error Output Format
+
+```
+Error [E001]: Missing required argument
+  Expected: /{{NAME}} action1 <required-arg>
+  Received: /{{NAME}} action1
+
+  Run '/{{NAME}} --help' for usage information.
+```
+
+---
+
+## Integration
+
+### With Other Skills
+
+This skill integrates with:
+
+- **skill-a**: Description of integration
+- **skill-b**: Description of integration
+
+### With Beads
+
+When `--beads` flag is used:
+- Creates tracking issues for operations
+- Auto-closes on successful completion
+
+---
+
+## Testing
+
+Tests are defined in `tests.json`. Run with:
+
+```bash
+/meta:skill test {{NAME}}
+```
+
+See `tests.json` for test case definitions.
+
+---
+
+## Reference Documents
+
+| Document | Description |
+|----------|-------------|
+| `references/implementation-guide.md` | Detailed implementation notes |
+| `examples/usage-example.md` | Extended usage examples |
+
+---
+
+## Changelog
+
+### v1.0.0 ({{DATE}})
+- Initial release
+- Implemented core functionality
+- Added basic documentation
+
+---
+
+## Contributing
+
+To contribute to this skill:
+
+1. Fork/branch the skill directory
+2. Make changes following the code style
+3. Add/update tests in `tests.json`
+4. Run `/meta:skill test {{NAME}}` to verify
+5. Submit changes for review
+
+---
+
+## License
+
+[Specify license if applicable]
+
+---
+
+## CLEAR Check (Required Exit)
+
+Every invocation must end with a CLEAR status check.
+
+### Compact Format (Default)
+
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R○ | Next: [action]
+```
+
+### R-Phase Validation Rule
+
+**R✓ requires `/retro` to have been invoked** — do not mark R complete without it.
+
+| Condition | R Status |
+|-----------|----------|
+| `/retro` was run | R✓ |
+| User explicitly skipped | R✓ |
+| Neither | **R○** |
+
+### Full Format (When NOT CLEAR)
+
+```
+📋 CLEAR: C✓ L✓ E✗ A○ R-
+   ↳ E blocked: [reason]
+   ⚡ [action to resolve]
+```
+
+### Consider Opening Issues (Conditional)
+
+When ideas, enhancements, or deferred work emerge during the session:
+
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R✓ | Next: session complete
+
+💡 Consider opening issues:
+  - [Discovered idea or pattern worth exploring]
+  - [Deferred enhancement for future session]
+  - [Edge case that needs investigation]
+```
+
+**Rules**:
+- Only show when actionable future work was discovered
+- Tool-agnostic: don't mention specific tracker names
+- User can say "open these" or ignore
+- Omit entirely if nothing to suggest
+
+### Structured State (for AX continuity)
+
+```
+<!-- {{NAME}}:state
+action: completed_action
+clear: {C: done, L: done, E: done, A: done, R: pending}
+next: "specific next action"
+suggested_issues: ["optional discovered work"]
+/{{NAME}}:state -->
+```
+
+---
+
+## Support
+
+For issues or questions:
+- File a bug: `/meta:skill test {{NAME}} --beads` (auto-creates issue on failure)
+- Documentation: See `references/` directory

@@ -1,0 +1,40 @@
+pattern:
+  id: "ux-ax-002"
+  domain: "UX/AX Design"
+  question: "How to present options when the user/agent needs to pick one?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Show All, Recommend One"
+  alternatives:
+    - "Show only top recommendation"
+    - "Show top 3 with runner-ups"
+  key_insight: "Prompters need full visibility to make informed decisions"
+
+context:
+  trigger: "/next skill was hiding options (showing 1+2 runner-ups instead of all)"
+  problem: "User couldn't see full picture before deciding"
+  constraint: "Must work for both humans and agents"
+
+implementation:
+  ux_layer:
+    - Show complete list in table format
+    - Highlight recommendation with reasoning
+    - User picks by number (no commands shown)
+  ax_layer:
+    - State block contains ALL options
+    - Each option has ready-to-execute command
+    - Recommendation includes structured factors
+
+outcome:
+  status: "validated"
+  actual_result: "/next v3.1.0 — AX 6/6, clear UX/AX separation"
+  evidence: "User confirmed understanding improved"
+
+learning:
+  insight: "Don't hide options to 'simplify' — the prompter needs visibility to override recommendations based on context the scoring formula doesn't capture"
+  reusable: true
+  applies_to:
+    - Task selection interfaces
+    - Multi-option prompts
+    - Agent handoff points

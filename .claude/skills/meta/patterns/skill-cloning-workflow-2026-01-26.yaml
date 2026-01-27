@@ -1,0 +1,32 @@
+pattern:
+  id: "skill-cloning-001"
+  domain: "Skill Development"
+  question: "How to efficiently create a new skill?"
+  date: "2026-01-26"
+
+decision:
+  chosen: "Clone from similar skill, then adapt"
+  alternatives:
+    - "Greenfield creation"
+    - "Template generator"
+  key_insight: "Similar skills share 80% structure. Clone saves decisions."
+
+process:
+  steps:
+    - "Identify similar existing skill (same CLEAR phase, similar tools)"
+    - "Copy SKILL.md as starting point"
+    - "Adapt: name, description, core logic, examples"
+    - "Keep: frontmatter format, section structure, AX patterns"
+    - "Create tests.json (structural first)"
+    - "Run /skill-check to validate"
+    - "Add behavioral tests after smoke passes"
+
+outcome:
+  status: "validated"
+  actual_result: "/exit-plan created in ~20min using /legitimate as template"
+  evidence: "meta-q6g closed successfully"
+
+learning:
+  insight: "Consistency compounds — agents parse similar skills faster"
+  reusable: true
+  ax_benefit: "Lower cognitive overhead per skill when structure is uniform"

@@ -1,0 +1,42 @@
+pattern:
+  id: "ax-trigger-001"
+  domain: "AX Design / Skill Invocation"
+  question: "How do I make Claude auto-invoke my skill when relevant?"
+  date: "2026-01-23"
+  source: "/meta investigation of /skill-farm non-invocation"
+
+problem:
+  description: "Skill wasn't auto-invoked despite being relevant to the task"
+  example: "Task was 'improve /clarify skill' but /skill-farm wasn't invoked"
+  root_cause: "Description field lacked explicit trigger phrases"
+
+decision:
+  chosen: "Add 'Invoke when:' clause to skill description"
+  rejected:
+    - "Add rule to CLAUDE.md (less discoverable)"
+    - "Use hooks to detect file changes (overengineered)"
+  key_insight: "Claude pattern-matches on description field to decide auto-invocation"
+
+solution:
+  pattern: |
+    description: "[Purpose]. Invoke when: [trigger1], [trigger2], [trigger3]. Use /skill-name [commands]."
+  example:
+    before: "Grow skills. Harvest artifacts. Stay CLEAR."
+    after: "Skill lifecycle management. Invoke when: creating new skills, improving existing skills, task mentions 'skill improvement', editing SKILL.md files, or running AX assessments."
+  components:
+    - what: "Brief purpose (1 phrase)"
+    - when: "Explicit 'Invoke when:' with specific triggers"
+    - how: "Usage hint for commands (optional)"
+
+outcome:
+  status: "validated"
+  trigger: "User noticed /skill-farm wasn't invoked for skill improvement task"
+  applied_to: "/skill-farm v5.3.0 description"
+
+learning:
+  insight: "Agents need explicit dispatch rules, not poetic metaphors"
+  reusable: true
+  applies_to:
+    - "All skill description fields"
+    - "Any context where agent must decide to use a tool"
+    - "MCP server tool descriptions"

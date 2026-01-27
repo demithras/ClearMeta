@@ -1,0 +1,29 @@
+pattern:
+  id: "skill-design-003"
+  domain: "Skill Design"
+  question: "How do design principles inform naming conventions?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Principles can reveal naming inconsistencies"
+  key_insight: "If a principle says 'one primary verb', then names should BE verbs"
+
+context:
+  trigger: "Adding 'one primary verb' principle to /skill-farming"
+  observation: "Current skill names are nouns (/clarification, /retrospection)"
+  insight: "Principle-name mismatch signals potential improvement"
+
+outcome:
+  status: "tracked"
+  actual_result: "Created meta-cpe (P1) to consider verb-based naming"
+
+learning:
+  insight: "Design principles should be self-consistent with artifacts they govern"
+  reusable: true
+  applies_to:
+    - "Naming conventions for any system"
+    - "API design (verbs vs nouns)"
+    - "Detecting inconsistencies in design systems"
+
+related:
+  - "meta-cpe: Consider verb-based skill naming"

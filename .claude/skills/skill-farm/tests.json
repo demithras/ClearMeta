@@ -1,0 +1,272 @@
+{
+  "name": "skill-farm Self-Test Suite",
+  "skill": "skill-farm",
+  "version": "4.4.0",
+  "cases": [
+    {
+      "id": "structure-complete",
+      "name": "Complete directory structure exists",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "file_exists", "target": "tests.json" },
+        { "type": "dir_exists", "target": "references" },
+        { "type": "dir_exists", "target": "templates" },
+        { "type": "dir_exists", "target": "scripts" },
+        { "type": "dir_exists", "target": "examples" }
+      ]
+    },
+    {
+      "id": "references-complete",
+      "name": "Reference documents exist",
+      "assertions": [
+        { "type": "file_exists", "target": "references/lifecycle-states.md" },
+        { "type": "file_exists", "target": "references/test-framework.md" },
+        { "type": "file_exists", "target": "references/beads-integration.md" },
+        { "type": "file_exists", "target": "references/template-variables.md" },
+        { "type": "file_exists", "target": "references/skill-analysis.md" }
+      ]
+    },
+    {
+      "id": "templates-complete",
+      "name": "All templates exist",
+      "assertions": [
+        { "type": "dir_exists", "target": "templates/skill-basic" },
+        { "type": "dir_exists", "target": "templates/skill-standard" },
+        { "type": "dir_exists", "target": "templates/skill-complete" },
+        { "type": "dir_exists", "target": "templates/test-suite" },
+        { "type": "file_exists", "target": "templates/skill-basic/SKILL.md.template" },
+        { "type": "file_exists", "target": "templates/skill-standard/SKILL.md.template" },
+        { "type": "file_exists", "target": "templates/skill-complete/SKILL.md.template" },
+        { "type": "file_exists", "target": "templates/test-suite/tests.json.template" }
+      ]
+    },
+    {
+      "id": "scripts-exist",
+      "name": "Scripts exist",
+      "assertions": [
+        { "type": "file_exists", "target": "scripts/validate-skill.sh" },
+        { "type": "file_exists", "target": "scripts/run-tests.sh" }
+      ]
+    },
+    {
+      "id": "examples-exist",
+      "name": "Example files exist",
+      "assertions": [
+        { "type": "file_exists", "target": "examples/test-cases-example.json" }
+      ]
+    },
+    {
+      "id": "frontmatter-valid",
+      "name": "Frontmatter is valid",
+      "assertions": [
+        { "type": "frontmatter_valid" }
+      ]
+    },
+    {
+      "id": "required-fields",
+      "name": "Required frontmatter fields present",
+      "assertions": [
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" },
+        { "type": "has_field", "field": "lifecycle.status" },
+        { "type": "has_field", "field": "lifecycle.created_at" }
+      ]
+    },
+    {
+      "id": "name-correct",
+      "name": "Skill name is correct",
+      "assertions": [
+        { "type": "field_equals", "field": "name", "value": "skill-farm" }
+      ]
+    },
+    {
+      "id": "version-valid",
+      "name": "Version is valid semver",
+      "assertions": [
+        { "type": "version_semver" },
+        { "type": "version_gte", "value": "4.0.0" }
+      ]
+    },
+    {
+      "id": "status-active",
+      "name": "Skill is active",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" }
+      ]
+    },
+    {
+      "id": "tools-appropriate",
+      "name": "Has appropriate tools for skill management",
+      "assertions": [
+        { "type": "has_tool", "value": "Read" },
+        { "type": "has_tool", "value": "Write" },
+        { "type": "has_tool", "value": "Edit" },
+        { "type": "has_tool", "value": "Glob" },
+        { "type": "has_tool", "value": "Grep" },
+        { "type": "has_tool", "value": "Bash" },
+        { "type": "has_tool", "value": "Task" },
+        { "type": "has_tool", "value": "AskUserQuestion" }
+      ]
+    },
+    {
+      "id": "docs-v4-structure",
+      "name": "Documentation has v4.x sections",
+      "assertions": [
+        { "type": "content_contains", "text": "## Philosophy" },
+        { "type": "content_contains", "text": "## Skill Hierarchy" },
+        { "type": "content_contains", "text": "## Commands" },
+        { "type": "content_contains", "text": "## CREATE" },
+        { "type": "content_contains", "text": "## IMPROVE" },
+        { "type": "content_contains", "text": "## CLEAR Check" },
+        { "type": "content_contains", "text": "## Frontmatter Schema" },
+        { "type": "content_contains", "text": "## Tests Schema" }
+      ]
+    },
+    {
+      "id": "commands-documented",
+      "name": "Both commands are documented",
+      "assertions": [
+        { "type": "content_contains", "text": "/skill-farm create" },
+        { "type": "content_contains", "text": "/skill-farm improve" }
+      ]
+    },
+    {
+      "id": "clear-phases-present",
+      "name": "CLEAR phases documented in workflows",
+      "assertions": [
+        { "type": "content_contains", "text": "C — Clarity" },
+        { "type": "content_contains", "text": "L — Legitimacy" },
+        { "type": "content_contains", "text": "A — Action" },
+        { "type": "content_contains", "text": "E — Exit" },
+        { "type": "content_contains", "text": "R — Review" }
+      ]
+    },
+    {
+      "id": "no-placeholders",
+      "name": "No template placeholders in SKILL.md",
+      "assertions": [
+        { "type": "content_not_contains", "text": "{{NAME}}" },
+        { "type": "content_not_contains", "text": "{{DESCRIPTION}}" }
+      ]
+    },
+    {
+      "id": "no-todos",
+      "name": "No TODO markers in SKILL.md",
+      "assertions": [
+        { "type": "content_not_contains", "text": "TODO" },
+        { "type": "content_not_contains", "text": "FIXME" }
+      ]
+    },
+    {
+      "id": "no-wildcards",
+      "name": "No wildcard tool permissions",
+      "assertions": [
+        { "type": "field_not_matches", "field": "allowed-tools", "pattern": "\\*" }
+      ]
+    },
+
+    {
+      "id": "trigger-create",
+      "name": "CREATE command triggers correctly",
+      "description": "Verify /skill-farm create <name> is recognized",
+      "input": { "trigger": "/skill-farm create my-new-skill" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-farm\\s+create\\s+[a-z][a-z0-9-]*$" }
+      ]
+    },
+    {
+      "id": "trigger-improve",
+      "name": "IMPROVE command triggers correctly",
+      "description": "Verify /skill-farm improve <skill> is recognized",
+      "input": { "trigger": "/skill-farm improve clarify" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-farm\\s+improve\\s+[a-z][a-z0-9-]*$" }
+      ]
+    },
+    {
+      "id": "trigger-assess",
+      "name": "ASSESS command triggers correctly",
+      "description": "Verify /skill-farm assess <skill> is recognized",
+      "input": { "trigger": "/skill-farm assess meta" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-farm\\s+assess\\s+" }
+      ]
+    },
+    {
+      "id": "trigger-assess-ax",
+      "name": "ASSESS AX variant triggers correctly",
+      "description": "Verify /skill-farm assess AX of <skill> works",
+      "input": { "trigger": "/skill-farm assess AX of retro" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-farm\\s+assess\\s+(AX\\s+of\\s+)?[a-z]" }
+      ]
+    },
+    {
+      "id": "trigger-invalid-command",
+      "name": "Invalid command does not match valid patterns",
+      "description": "Verify unknown verbs are rejected",
+      "input": { "trigger": "/skill-farm delete my-skill" },
+      "assertions": [
+        { "type": "trigger_not_matches", "pattern": "^/skill-farm\\s+(create|improve|assess)\\s+" }
+      ]
+    },
+    {
+      "id": "trigger-name-validation-uppercase",
+      "name": "Uppercase names rejected by create pattern",
+      "description": "Verify CREATE enforces kebab-case (no uppercase)",
+      "input": { "trigger": "/skill-farm create MySkill" },
+      "assertions": [
+        { "type": "trigger_not_matches", "pattern": "^/skill-farm\\s+create\\s+[a-z][a-z0-9-]*$" }
+      ]
+    },
+    {
+      "id": "trigger-name-validation-underscore",
+      "name": "Underscored names rejected by create pattern",
+      "description": "Verify CREATE enforces kebab-case (no underscores)",
+      "input": { "trigger": "/skill-farm create my_skill" },
+      "assertions": [
+        { "type": "trigger_not_matches", "pattern": "^/skill-farm\\s+create\\s+[a-z][a-z0-9-]*$" }
+      ]
+    },
+    {
+      "id": "trigger-create-with-flag",
+      "name": "CREATE with --beads flag accepted",
+      "description": "Verify optional --beads flag works",
+      "input": { "trigger": "/skill-farm create my-skill --beads" },
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/skill-farm\\s+create\\s+[a-z][a-z0-9-]+(\\s+--beads)?$" }
+      ]
+    },
+    {
+      "id": "ax-state-block-documented",
+      "name": "AX state block template documented",
+      "description": "Verify skill defines structured state output for agents",
+      "assertions": [
+        { "type": "content_contains", "text": "<!-- skill-farm:state" },
+        { "type": "content_contains", "text": "/skill-farm:state -->" }
+      ]
+    },
+    {
+      "id": "ax-error-recovery-documented",
+      "name": "Error recovery paths documented",
+      "description": "Verify Agent Execution Guide includes error handling",
+      "assertions": [
+        { "type": "content_contains", "text": "ERROR recovery:" },
+        { "type": "content_contains", "text": "IF file operation fails" }
+      ]
+    },
+    {
+      "id": "ax-deterministic-logic",
+      "name": "Deterministic execution logic present",
+      "description": "Verify pseudocode Agent Execution Guide exists",
+      "assertions": [
+        { "type": "content_contains", "text": "## Agent Execution Guide" },
+        { "type": "content_contains", "text": "PARSE command:" },
+        { "type": "content_contains", "text": "EXECUTE based on action:" }
+      ]
+    }
+  ]
+}

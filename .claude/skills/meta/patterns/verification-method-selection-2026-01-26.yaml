@@ -1,0 +1,42 @@
+pattern:
+  id: "verification-001"
+  domain: "Claim Verification"
+  question: "How to select the appropriate verification method for a claim?"
+  date: "2026-01-26"
+
+decision:
+  chosen: "Claim-type-to-method matrix"
+  alternatives:
+    - "Try all methods sequentially"
+    - "Always use web search"
+    - "Always ask user"
+  key_insight: "Different claim types have natural verification sources - match claim to source"
+
+implementation:
+  matrix: |
+    IF claim is about THIS codebase → Codebase Search (Glob, Grep, Read)
+    IF claim is about external API/library → Documentation Check (WebFetch, WebSearch)
+    IF claim is about user's domain/business → User Confirmation (AskUserQuestion)
+    IF claim is general factual assertion → Web Search
+    IF claim can be tested directly → Empirical Test (Bash)
+    ELSE → Web Search (fallback)
+
+  rationale: |
+    - Codebase claims: The code IS the source of truth
+    - API/library claims: Official docs are authoritative
+    - Business rules: The user/stakeholder knows best
+    - General facts: Web has current information
+    - Testable claims: Running the test is definitive
+
+outcome:
+  status: "validated"
+  actual_result: "Successfully verified PostgreSQL JSONB claim using documentation check method"
+  context: "Created /legitimate skill (meta-op4)"
+
+learning:
+  insight: "Verification efficiency comes from matching claim type to verification source, not from trying all methods"
+  reusable: true
+  applies_to:
+    - Claim verification workflows
+    - Fact-checking systems
+    - Knowledge validation tools

@@ -1,0 +1,41 @@
+# Decision Pattern: Date Library Selection
+# This pattern records a Quick META decision for future reference
+
+pattern:
+  id: "tech-choice-001"
+  domain: "Technology Selection"
+  question: "date-fns vs dayjs for React date formatting"
+  date: "2026-01-21"
+  depth: "quick"
+  agents_used: ["Selector", "Tactician"]
+
+decision:
+  chosen: "date-fns"
+  metascore: 83.0
+  runner_up: "dayjs (82.5%)"
+  key_metrics:
+    - "Bundle Size (30%)"
+    - "API Ergonomics (25%)"
+    - "Tree-shaking (20%)"
+  deciding_factor: "Best tree-shaking means modular imports offset larger package size"
+
+context:
+  constraints:
+    - "Mobile-first (bundle size matters)"
+    - "No strong team preference"
+  stakeholders:
+    - "Developers (DX)"
+    - "End users (performance)"
+
+outcome:
+  status: "implemented"
+  actual_result: "Successful, team happy with functional API"
+  surprises: "date-fns locales are larger than expected, had to lazy-load"
+  would_change: "Add 'Locale Size' as separate metric for i18n-heavy apps"
+
+learning:
+  insight: "Tree-shaking capability trumps raw bundle size for modular libraries"
+  reusable: true
+  applicable_to:
+    - "Any tree-shakeable library comparison"
+    - "Utility library selection"

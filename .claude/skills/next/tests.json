@@ -1,0 +1,204 @@
+{
+  "skill": "next",
+  "version": "3.5.0",
+  "tests": [
+    {
+      "id": "structure-valid",
+      "name": "Skill structure is valid",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "frontmatter_valid" },
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" },
+        { "type": "has_field", "field": "lifecycle.status" }
+      ]
+    },
+    {
+      "id": "name-correct",
+      "name": "Skill name is correct",
+      "assertions": [
+        { "type": "field_equals", "field": "name", "value": "next" }
+      ]
+    },
+    {
+      "id": "version-valid",
+      "name": "Version is valid semver",
+      "assertions": [
+        { "type": "version_semver" },
+        { "type": "version_gte", "value": "3.2.0" }
+      ]
+    },
+    {
+      "id": "lifecycle-active",
+      "name": "Skill is active and not deprecated",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" }
+      ]
+    },
+    {
+      "id": "tools-minimal",
+      "name": "Uses minimal tool set",
+      "assertions": [
+        { "type": "has_tool", "value": "Bash" },
+        { "type": "has_tool", "value": "Read" },
+        { "type": "excludes_tool", "value": "Write" },
+        { "type": "excludes_tool", "value": "Edit" }
+      ]
+    },
+    {
+      "id": "no-anti-patterns",
+      "name": "No anti-patterns present",
+      "assertions": [
+        { "type": "content_not_contains", "text": "TODO" },
+        { "type": "content_not_contains", "text": "FIXME" },
+        { "type": "field_not_matches", "field": "allowed-tools", "pattern": "\\*" }
+      ]
+    },
+    {
+      "id": "trigger-valid",
+      "name": "Trigger pattern matches /next",
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/next" }
+      ]
+    },
+    {
+      "id": "docs-essential-content",
+      "name": "Documentation has essential sections",
+      "assertions": [
+        { "type": "content_contains", "text": "## Syntax" },
+        { "type": "content_contains", "text": "## Agent Execution Guide" },
+        { "type": "content_contains", "text": "## Output Format" },
+        { "type": "content_contains", "text": "## Error Handling" }
+      ]
+    },
+    {
+      "id": "ax-state-schema",
+      "name": "AX: State block schema documented",
+      "assertions": [
+        { "type": "content_contains", "text": "<!-- next:state" },
+        { "type": "content_contains", "text": "/next:state -->" },
+        { "type": "content_contains", "text": "leaves:" },
+        { "type": "content_contains", "text": "num:" },
+        { "type": "content_contains", "text": "command:" }
+      ]
+    },
+    {
+      "id": "happy-path",
+      "name": "Shows numbered list with pick prompt",
+      "input": "/next",
+      "expected": {
+        "output_contains": ["1.", "Pick a number"],
+        "output_not_contains": ["bd update"],
+        "runs_command": "bd ready"
+      }
+    },
+    {
+      "id": "shows-metadata-per-item",
+      "name": "Each item shows Priority, Type, ID, Title, Assignee",
+      "input": "/next",
+      "expected": {
+        "behavior": "Each list item shows: P2 task meta-abc Title, with context/assignee on second line"
+      }
+    },
+    {
+      "id": "numbered-selection",
+      "name": "Output shows numbered items sorted by score",
+      "input": "/next",
+      "precondition": "5+ leaf tasks available",
+      "expected": {
+        "output_contains": ["1.", "2.", "3."],
+        "behavior": "Items numbered sequentially, sorted by score (top = recommended)"
+      }
+    },
+    {
+      "id": "breadcrumbs-for-all",
+      "name": "Context line shows breadcrumb for each leaf",
+      "input": "/next",
+      "expected": {
+        "behavior": "Each item has second line with breadcrumb (Epic > Feature) or 'standalone'"
+      }
+    },
+    {
+      "id": "assignee-display",
+      "name": "Assignee shown as @username or 'unassigned'",
+      "input": "/next",
+      "expected": {
+        "behavior": "Context line includes @username for assigned items, 'unassigned' for others"
+      }
+    },
+    {
+      "id": "empty-queue",
+      "name": "Handles no ready work gracefully",
+      "input": "/next",
+      "precondition": "No issues in ready state",
+      "expected": {
+        "output_contains": ["No available work"]
+      }
+    },
+    {
+      "id": "filter-mine",
+      "name": "Filters to assigned tasks only",
+      "input": "/next --mine",
+      "precondition": "Mix of assigned and unassigned tasks",
+      "expected": {
+        "behavior": "List only shows tasks assigned to current user"
+      }
+    },
+    {
+      "id": "ax-state-block",
+      "name": "AX: State block includes full metadata for all leaves",
+      "input": "/next",
+      "expected": {
+        "output_contains": ["<!-- next:state", "leaves:", "num:", "id:", "command:", "/next:state -->"],
+        "behavior": "State block contains array of ALL leaves with num, id, title, priority, type, command"
+      }
+    },
+    {
+      "id": "ax-num-field",
+      "name": "AX: Each leaf has num field matching display number",
+      "input": "/next",
+      "expected": {
+        "output_contains": ["num: 1", "num: 2"],
+        "behavior": "State block num field matches display number for selection"
+      }
+    },
+    {
+      "id": "ax-deterministic-structure",
+      "name": "AX: Output always has numbered list + state block + CLEAR check",
+      "input": "/next",
+      "expected": {
+        "behavior": "Output structure: numbered list → Pick prompt → state block → CLEAR check"
+      }
+    },
+    {
+      "id": "no-visible-scores",
+      "name": "Scores not shown in UX output (internal only)",
+      "input": "/next",
+      "expected": {
+        "output_not_contains": ["score:", "Score"],
+        "behavior": "No score numbers visible in human-readable output"
+      }
+    },
+    {
+      "id": "clear-check-present",
+      "name": "CLEAR Check section documented",
+      "assertions": [
+        { "type": "content_contains", "text": "## CLEAR Check" },
+        { "type": "content_contains", "text": "📋 CLEAR:" }
+      ]
+    },
+    {
+      "id": "feature-paths-documented",
+      "name": "Feature paths (upstream/downstream) documented",
+      "assertions": [
+        { "type": "content_contains", "text": "↑ Upstream" },
+        { "type": "content_contains", "text": "↓ Downstream" },
+        { "type": "content_contains", "text": "DEPENDS ON" },
+        { "type": "content_contains", "text": "BLOCKS" }
+      ]
+    }
+  ]
+}

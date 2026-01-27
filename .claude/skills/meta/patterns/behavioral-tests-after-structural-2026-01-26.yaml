@@ -1,0 +1,38 @@
+pattern:
+  id: "testing-002"
+  domain: "Skill Testing"
+  question: "When to add behavioral tests to skills?"
+  date: "2026-01-26"
+
+decision:
+  chosen: "Structural tests first, behavioral tests after smoke passes"
+  alternatives:
+    - "All tests upfront"
+    - "No behavioral tests"
+  key_insight: "Behavioral tests require skill to be registered. Structural tests validate form."
+
+process:
+  phases:
+    - phase: "Structural (form)"
+      tests:
+        - "file_exists"
+        - "frontmatter_valid"
+        - "content_contains (sections)"
+        - "has_tool / excludes_tool"
+      when: "Skill creation"
+    - phase: "Behavioral (function)"
+      tests:
+        - "input → output_contains"
+        - "AX state block present"
+        - "CLEAR status at end"
+      when: "After skill registers and smoke passes"
+
+outcome:
+  status: "validated"
+  actual_result: "/exit-plan started with 16 structural tests, added 5 behavioral after validation"
+  evidence: "Tests caught AX gaps that structural tests missed"
+
+learning:
+  insight: "Structural tests validate the skill exists correctly. Behavioral tests validate it works correctly. Both needed."
+  reusable: true
+  sequence_matters: true

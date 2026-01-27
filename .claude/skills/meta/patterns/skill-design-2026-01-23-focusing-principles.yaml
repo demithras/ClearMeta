@@ -1,0 +1,28 @@
+pattern:
+  id: "skill-design-002"
+  domain: "Skill Design"
+  question: "What makes a skill properly focused?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Five Focusing Principles"
+  key_insight: "Focused skills are independent, single-purpose, and self-contained"
+
+principles:
+  - "One responsibility, one primary verb"
+  - "Produces/verifies single concrete artifact"
+  - "CLEAR Check for own scope only"
+  - "Independent of other skills (no orchestration)"
+  - "Reduces uncertainty in one dimension only"
+
+outcome:
+  status: "validated"
+  actual_result: "Applied to /skill-farming itself; principles are self-consistent"
+
+learning:
+  insight: "Independence principle prevents skill coupling and enables parallel execution"
+  reusable: true
+  applies_to:
+    - "Any new skill creation via /skill-farming"
+    - "Skill improvement decisions"
+    - "Identifying when to split a skill"

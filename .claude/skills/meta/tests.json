@@ -1,0 +1,260 @@
+{
+  "name": "META Skill Test Suite",
+  "skill": "meta",
+  "cases": [
+    {
+      "id": "structure-complete",
+      "name": "Complete directory structure exists",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "dir_exists", "target": "references" },
+        { "type": "dir_exists", "target": "patterns" }
+      ]
+    },
+    {
+      "id": "references-complete",
+      "name": "Reference documents exist",
+      "assertions": [
+        { "type": "file_exists", "target": "references/meta-framework.md" },
+        { "type": "file_exists", "target": "references/methodology.md" },
+        { "type": "file_exists", "target": "references/agents.md" },
+        { "type": "file_exists", "target": "references/extensions.md" }
+      ]
+    },
+    {
+      "id": "frontmatter-valid",
+      "name": "Frontmatter is valid YAML",
+      "assertions": [
+        { "type": "frontmatter_valid" }
+      ]
+    },
+    {
+      "id": "required-fields",
+      "name": "Required frontmatter fields present",
+      "assertions": [
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" },
+        { "type": "has_field", "field": "lifecycle.status" },
+        { "type": "has_field", "field": "lifecycle.created_at" }
+      ]
+    },
+    {
+      "id": "name-correct",
+      "name": "Skill name is correct",
+      "assertions": [
+        { "type": "field_equals", "field": "name", "value": "meta" }
+      ]
+    },
+    {
+      "id": "version-valid",
+      "name": "Version is valid semver",
+      "assertions": [
+        { "type": "version_semver" },
+        { "type": "version_gte", "value": "1.0.0" }
+      ]
+    },
+    {
+      "id": "status-active",
+      "name": "Skill is active",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" }
+      ]
+    },
+    {
+      "id": "tools-appropriate",
+      "name": "Has appropriate tools for strategic analysis",
+      "assertions": [
+        { "type": "has_tool", "value": "Read" },
+        { "type": "has_tool", "value": "Glob" },
+        { "type": "has_tool", "value": "Grep" },
+        { "type": "has_tool", "value": "Bash" },
+        { "type": "has_tool", "value": "Task" },
+        { "type": "has_tool", "value": "WebSearch" }
+      ]
+    },
+    {
+      "id": "tools-task-orchestration",
+      "name": "Has task management tools for agent orchestration",
+      "assertions": [
+        { "type": "has_tool", "value": "TaskCreate" },
+        { "type": "has_tool", "value": "TaskUpdate" },
+        { "type": "has_tool", "value": "TaskList" },
+        { "type": "has_tool", "value": "TaskGet" }
+      ]
+    },
+    {
+      "id": "no-placeholders",
+      "name": "No template placeholders in SKILL.md",
+      "assertions": [
+        { "type": "content_not_contains", "text": "{{NAME}}" },
+        { "type": "content_not_contains", "text": "{{DESCRIPTION}}" }
+      ]
+    },
+    {
+      "id": "docs-core-content",
+      "name": "SKILL.md has essential content",
+      "assertions": [
+        { "type": "content_contains", "text": "Quick Start" },
+        { "type": "content_contains", "text": "CLEAR META" },
+        { "type": "content_contains", "text": "--depth" },
+        { "type": "content_contains", "text": "--beads" },
+        { "type": "content_contains", "text": "MetaScore" }
+      ]
+    },
+    {
+      "id": "docs-depth-options",
+      "name": "Documents depth selection options",
+      "assertions": [
+        { "type": "content_contains", "text": "skip" },
+        { "type": "content_contains", "text": "quick" },
+        { "type": "content_contains", "text": "deep" },
+        { "type": "content_contains", "text": "comparative" }
+      ]
+    },
+    {
+      "id": "docs-l-labels",
+      "name": "Documents L-labels epistemic system",
+      "assertions": [
+        { "type": "content_contains", "text": "L-Labels" },
+        { "type": "content_contains", "text": "fact" },
+        { "type": "content_contains", "text": "hypothesis" },
+        { "type": "content_contains", "text": "heuristic" }
+      ]
+    },
+    {
+      "id": "docs-edge-cases",
+      "name": "Documents edge case handling",
+      "assertions": [
+        { "type": "content_contains", "text": "Edge Cases" },
+        { "type": "content_contains", "text": "What Happens" }
+      ]
+    },
+    {
+      "id": "docs-references-pointer",
+      "name": "Points to reference documentation",
+      "assertions": [
+        { "type": "content_contains", "text": "References" },
+        { "type": "content_contains", "text": "methodology.md" }
+      ]
+    },
+    {
+      "id": "trigger-valid",
+      "name": "Trigger pattern is correct",
+      "assertions": [
+        { "type": "trigger_matches", "pattern": "^/meta" }
+      ]
+    },
+    {
+      "id": "no-wildcard-tools",
+      "name": "No wildcard permissions in allowed-tools",
+      "assertions": [
+        { "type": "field_not_matches", "field": "allowed-tools", "pattern": "\\*" }
+      ]
+    },
+    {
+      "id": "read-only-skill",
+      "name": "Meta is analysis-only - no file modification tools",
+      "assertions": [
+        { "type": "excludes_tool", "value": "Write" },
+        { "type": "excludes_tool", "value": "Edit" },
+        { "type": "excludes_tool", "value": "NotebookEdit" }
+      ]
+    },
+    {
+      "id": "methodology-content",
+      "name": "Methodology reference has required content",
+      "target": "references/methodology.md",
+      "assertions": [
+        { "type": "content_contains", "text": "C-META" },
+        { "type": "content_contains", "text": "L-META" },
+        { "type": "content_contains", "text": "E-META" },
+        { "type": "content_contains", "text": "A-META" }
+      ]
+    },
+    {
+      "id": "behavioral-quick-analysis",
+      "name": "Quick analysis produces expected output format",
+      "input": "/meta --depth=quick 'Redis vs Memcached for caching'",
+      "expected": {
+        "output_contains": ["CLEAR Quick", "MetaScore", "Recommendation"],
+        "output_not_contains": ["Error", "undefined", "TypeError"]
+      }
+    },
+    {
+      "id": "behavioral-l-labels-present",
+      "name": "Analysis output includes L-labeled claims",
+      "input": "/meta --depth=quick 'Monolith vs microservices'",
+      "expected": {
+        "output_contains": ["fact", "hypothesis"],
+        "output_matches": ["\\*(fact|model|hypothesis|heuristic|belief)\\*"]
+      }
+    },
+    {
+      "id": "ax-deterministic-logic",
+      "name": "AX: Agent Execution Guide provides deterministic logic",
+      "assertions": [
+        { "type": "content_contains", "text": "Agent Execution Guide" },
+        { "type": "content_contains", "text": "PARSE flags from input" },
+        { "type": "content_contains", "text": "SELECT depth" },
+        { "type": "content_contains", "text": "IF input contains" },
+        { "type": "content_contains", "text": "ERROR recovery" }
+      ]
+    },
+    {
+      "id": "ax-explicit-state",
+      "name": "AX: State block schema documented for agent continuity",
+      "assertions": [
+        { "type": "content_contains", "text": "<!-- meta:state" },
+        { "type": "content_contains", "text": "/meta:state -->" },
+        { "type": "content_contains", "text": "depth:" },
+        { "type": "content_contains", "text": "recommendation:" },
+        { "type": "content_contains", "text": "clear:" },
+        { "type": "content_contains", "text": "next:" }
+      ]
+    },
+    {
+      "id": "ax-no-implicit-knowledge",
+      "name": "AX: All acronyms and terms explicitly defined",
+      "assertions": [
+        { "type": "content_contains", "text": "CLEAR META" },
+        { "type": "content_contains", "text": "Clarity" },
+        { "type": "content_contains", "text": "Legitimacy" },
+        { "type": "content_contains", "text": "Exit" },
+        { "type": "content_contains", "text": "META = Most Effective Tactics Available" },
+        { "type": "content_contains", "text": "AX (Agent Experience)" }
+      ]
+    },
+    {
+      "id": "ax-recovery-paths",
+      "name": "AX: Error handling and recovery paths defined",
+      "assertions": [
+        { "type": "content_contains", "text": "insufficient context" },
+        { "type": "content_contains", "text": "all options score poorly" },
+        { "type": "content_contains", "text": "within 3%" },
+        { "type": "content_contains", "text": "tie-breaker" }
+      ]
+    },
+    {
+      "id": "ax-dual-audience",
+      "name": "AX: Dual UX/AX output pattern documented",
+      "assertions": [
+        { "type": "content_contains", "text": "UX:" },
+        { "type": "content_contains", "text": "AX:" },
+        { "type": "content_contains", "text": "Dual Score" },
+        { "type": "content_contains", "text": "Structured State" }
+      ]
+    },
+    {
+      "id": "ax-behavioral-state-block",
+      "name": "AX: Output includes parseable state block",
+      "input": "/meta --depth=quick 'REST vs GraphQL'",
+      "expected": {
+        "output_contains": ["<!-- meta:state", "/meta:state -->", "depth:", "clear:"],
+        "output_matches": ["clear:\\s*\\{.*C:.*done"]
+      }
+    }
+  ]
+}

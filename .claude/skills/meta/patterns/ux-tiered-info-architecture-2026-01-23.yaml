@@ -1,0 +1,27 @@
+pattern:
+  id: "ux-tiered-info-001"
+  domain: "UX/Output Design"
+  question: "How to show a prioritized list without hiding anything?"
+  date: "2026-01-23"
+  source: "/next v3.2.0 UX overhaul"
+
+decision:
+  chosen: "Three-tier display: Recommended (1) + Runner-ups (2) + Other (rest)"
+  alternatives_considered:
+    - "Single flat list (all equal prominence)"
+    - "Top-3 only with 'show more' command"
+    - "Table with score column"
+  key_insight: "Progressive disclosure without pagination — top items get detail, rest get summary"
+
+outcome:
+  status: "validated"
+  context: "/next skill showing available work"
+  actual_result: "Cleaner UX, full visibility, clear recommendation"
+
+learning:
+  insight: "Lists > tables for terminal UX when each item has multi-line context"
+  reusable: true
+  applies_to:
+    - "Any ranked/prioritized output in CLI"
+    - "Search results with metadata"
+    - "Queue/backlog displays"

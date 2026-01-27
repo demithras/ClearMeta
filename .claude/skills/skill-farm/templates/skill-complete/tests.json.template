@@ -1,0 +1,113 @@
+{
+  "name": "{{NAME_TITLE}} Test Suite",
+  "skill": "{{NAME}}",
+  "cases": [
+    {
+      "id": "structure-valid",
+      "name": "Skill structure is valid",
+      "description": "Verify all required files and directories exist",
+      "assertions": [
+        { "type": "file_exists", "target": "SKILL.md" },
+        { "type": "dir_exists", "target": "references" },
+        { "type": "dir_exists", "target": "examples" },
+        { "type": "file_exists", "target": "references/implementation-guide.md" },
+        { "type": "file_exists", "target": "examples/usage-example.md" }
+      ]
+    },
+    {
+      "id": "frontmatter-valid",
+      "name": "Frontmatter is valid YAML",
+      "description": "Verify SKILL.md has parseable frontmatter",
+      "assertions": [
+        { "type": "frontmatter_valid" }
+      ]
+    },
+    {
+      "id": "required-fields",
+      "name": "Required frontmatter fields present",
+      "description": "Verify all required fields exist in frontmatter",
+      "assertions": [
+        { "type": "has_field", "field": "name" },
+        { "type": "has_field", "field": "version" },
+        { "type": "has_field", "field": "description" },
+        { "type": "has_field", "field": "allowed-tools" },
+        { "type": "has_field", "field": "lifecycle" },
+        { "type": "has_field", "field": "lifecycle.status" },
+        { "type": "has_field", "field": "history" }
+      ]
+    },
+    {
+      "id": "name-matches",
+      "name": "Skill name matches expected",
+      "description": "Verify the name field matches the skill directory name",
+      "assertions": [
+        { "type": "field_equals", "field": "name", "value": "{{NAME}}" }
+      ]
+    },
+    {
+      "id": "version-semver",
+      "name": "Version is valid semver",
+      "description": "Verify version follows semantic versioning",
+      "assertions": [
+        { "type": "version_semver" },
+        { "type": "field_matches", "field": "version", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      ]
+    },
+    {
+      "id": "status-valid",
+      "name": "Lifecycle status is valid",
+      "description": "Verify lifecycle status is one of the allowed values",
+      "assertions": [
+        { "type": "field_matches", "field": "lifecycle.status", "pattern": "^(active|deprecated|archived)$" }
+      ]
+    },
+    {
+      "id": "status-active",
+      "name": "Skill is active",
+      "description": "Verify new skill starts in active state",
+      "assertions": [
+        { "type": "status_is", "value": "active" },
+        { "type": "not_deprecated" }
+      ]
+    },
+    {
+      "id": "tools-defined",
+      "name": "Allowed tools are defined",
+      "description": "Verify allowed-tools is a non-empty array",
+      "assertions": [
+        { "type": "field_type", "field": "allowed-tools", "value": "array" },
+        { "type": "tool_count", "value": { "min": 1 } }
+      ]
+    },
+    {
+      "id": "history-present",
+      "name": "Version history is present",
+      "description": "Verify at least one history entry exists",
+      "assertions": [
+        { "type": "field_type", "field": "history", "value": "array" },
+        { "type": "has_field", "field": "history[0].version" },
+        { "type": "has_field", "field": "history[0].date" },
+        { "type": "has_field", "field": "history[0].changes" }
+      ]
+    },
+    {
+      "id": "no-todos",
+      "name": "No TODO markers in SKILL.md",
+      "description": "Verify SKILL.md is complete without placeholder markers",
+      "assertions": [
+        { "type": "content_not_contains", "text": "TODO" },
+        { "type": "content_not_contains", "text": "FIXME" },
+        { "type": "content_not_contains", "text": "XXX" }
+      ]
+    },
+    {
+      "id": "has-usage-section",
+      "name": "Documentation has usage section",
+      "description": "Verify SKILL.md contains usage documentation",
+      "assertions": [
+        { "type": "content_contains", "text": "## Usage" },
+        { "type": "content_contains", "text": "## Example" }
+      ]
+    }
+  ]
+}

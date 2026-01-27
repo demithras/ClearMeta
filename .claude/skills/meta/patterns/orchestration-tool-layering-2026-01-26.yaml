@@ -1,0 +1,35 @@
+pattern:
+  id: "orchestration-tool-layering-001"
+  domain: "Skill Design"
+  question: "How to separate orchestration state from execution?"
+  date: "2026-01-26"
+
+context:
+  trigger: "Creating /action skill - needed clarity on Task vs Task* roles"
+  example: "Task (subagent) spawns workers, Task* (Create/List/Update/Get) manages board state"
+
+decision:
+  chosen: "Explicit two-layer model: state management vs execution"
+  key_insight: "Orchestration skills need both layers but must not conflate them"
+  rejected:
+    - "Single unified Task tool" # Mixes concerns, harder to reason about
+    - "Skip Task* tracking" # Loses visibility into progress
+
+outcome:
+  status: "validated"
+  actual_result: "/action skill cleanly separates: TaskCreate for planning, Task for spawning"
+
+learning:
+  insight: |
+    Orchestrator pattern requires two distinct layers:
+    1. STATE LAYER (Task*): The board - what exists, what's blocked, what's done
+    2. EXECUTION LAYER (Task): The workers - who's doing what right now
+
+    The orchestrator reads from state, writes to state, and spawns execution.
+    It never *does* the work - it *assigns* the work.
+  reusable: true
+  applies_to:
+    - Skill design
+    - Agent orchestration
+    - Workflow automation
+    - Multi-agent systems

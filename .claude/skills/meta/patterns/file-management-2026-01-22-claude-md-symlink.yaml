@@ -1,0 +1,21 @@
+pattern:
+  id: "file-mgmt-001"
+  domain: "File Management"
+  question: "Where to commit ~/CLAUDE.md changes?"
+  date: "2026-01-22"
+
+decision:
+  chosen: "Commit via meta/ repo"
+  key_insight: "~/CLAUDE.md is symlinked to meta/CLAUDE.home.md"
+
+outcome:
+  status: "validated"
+  actual_result: "Git commands fail in ~ (not a repo), succeed in meta/"
+
+learning:
+  insight: "User-level CLAUDE.md lives in meta repo as CLAUDE.home.md, symlinked to ~"
+  reusable: true
+
+actions:
+  correct: "git -C /Users/d_surchis/meta add CLAUDE.home.md && git commit"
+  incorrect: "git -C ~ add CLAUDE.md  # fails - not a repo"

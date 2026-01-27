@@ -1,0 +1,34 @@
+pattern:
+  id: "skill-design-001"
+  domain: "Skill Design"
+  question: "What makes a skill 'focused'? Is it about having fewer features?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Focus = cohesion around one responsibility, not feature count"
+  key_insight: |
+    A focused skill isn't about having fewer commands or shorter code.
+    It's about unified responsibility — all parts answer the same question.
+
+    skill-check has 5 phases (ANALYZE, COMPARE, SMOKE, MANUAL, RECOMMEND)
+    but IS focused because they all answer: "Is this skill quality?"
+
+    A skill with 2 commands (analyze + deploy) would NOT be focused
+    because those are different responsibilities.
+
+outcome:
+  status: "validated"
+  actual_result: "Kept skill-check's 5 phases intact; added CLEAR META mapping instead of splitting"
+
+learning:
+  insight: |
+    When evaluating skill focus, ask: "Do all parts serve one question?"
+    NOT: "Does it have few commands?"
+
+    Anti-pattern: Splitting a cohesive skill just to reduce command count.
+    Right pattern: Document how multiple commands serve unified purpose.
+  reusable: true
+  applies_to:
+    - /skill-farm create decisions
+    - /skill-check scope analysis
+    - skill refactoring decisions

@@ -1,0 +1,24 @@
+pattern:
+  id: "ux-title-first-001"
+  domain: "UX Design"
+  question: "How should task lists display information for human scannability?"
+  date: "2026-01-23"
+
+decision:
+  chosen: "Title-first hierarchy: ID · **Title** on line 1, metadata on line 2"
+  rejected: "Metadata-first (P2 task meta-xxx Title) — buries the 'what to do'"
+  key_insight: "Users scan for what they need to DO, not how urgent it is"
+
+outcome:
+  status: "validated"
+  trigger: "User feedback: 'this is not readable'"
+  applied_to: "/next skill v3.3.0"
+
+learning:
+  insight: "Bold the action item. Metadata is secondary context."
+  reusable: true
+  applies_to:
+    - "task lists"
+    - "issue trackers"
+    - "work queues"
+    - "notification displays"

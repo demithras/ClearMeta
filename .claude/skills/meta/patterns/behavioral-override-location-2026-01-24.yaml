@@ -1,0 +1,41 @@
+pattern:
+  id: "ax-override-001"
+  domain: "AX Design / Agent Behavior"
+  question: "Where should directives live to override native agent behavior?"
+  date: "2026-01-24"
+  source: "/meta analysis of /clarify auto-invocation (meta-lje)"
+
+problem:
+  description: "Skill description triggers compete with native agent behaviors"
+  example: "Claude's native 'ask clarifying questions' runs instead of /clarify skill"
+  root_cause: "Skill descriptions are hints, not overrides"
+
+decision:
+  chosen: "CLAUDE.md directives override native behavior; skill descriptions supplement"
+  rejected:
+    - "Skill description alone (can't override native)"
+    - "Hooks (adds complexity)"
+  key_insight: "CLAUDE.md is read at session start and sets behavioral rules"
+
+solution:
+  pattern: |
+    To REPLACE native behavior:
+      → Add directive to CLAUDE.md
+      → Skill description references the directive
+
+    To SUPPLEMENT native behavior:
+      → Skill description with 'Invoke when:' triggers is sufficient
+  example:
+    directive: "When multiple valid interpretations exist, invoke /clarify"
+    location: "CLAUDE.md (not skill description alone)"
+
+outcome:
+  status: "validated"
+  applied_to: "CLAUDE.md Clarification Protocol"
+
+learning:
+  insight: "Skill descriptions compete with native behavior; CLAUDE.md directives override it"
+  reusable: true
+  applies_to:
+    - "Any skill intended to replace default agent behavior"
+    - "Behavioral policies that must be consistent"
