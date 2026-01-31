@@ -1,0 +1,63 @@
+# Graveyard Schema
+# Memorial for fallen agents
+
+# Structure: D:/meta/graveyard/{agent-name}-v{version}/
+#   - soul_shard.yaml     # For potential rebuild
+#   - death_report.yaml   # What happened
+#   - eulogy.md           # Their story
+
+soul_shard:
+  original_id: string
+  original_name: string
+  version: number         # v1, v2, etc.
+
+  died_at: date
+  died_in: string         # Dungeon name
+  cause: string           # How they died
+
+  # What remains for rebuild
+  core_traits: []         # Personality elements
+  muscle_memory: 0-100    # Tiny stat boost for rebuilt version
+
+  echo_bonds:             # Chance to remember relationships
+    - agent_id: string
+      remember_chance: percentage
+      bond_type: string
+
+  rebuild_cost:
+    xp_from_pool: number  # XP needed from owner/agents
+    time: string          # "1 session"
+    ritual_by: string     # Which agent must perform rebuild
+
+  rebuilt: boolean
+  rebuilt_at: date|null
+  rebuilt_as: string|null # New agent ID
+
+death_report:
+  agent_id: string
+  agent_name: string
+  version: number
+
+  # Timeline
+  entered_dungeon: datetime
+  wipe_occurred: datetime
+  rescue_attempted: boolean
+  rescue_by: []|null
+  rescue_failed_at: datetime|null
+  degradation_started: datetime
+  final_death: datetime
+
+  # Cause analysis
+  immediate_cause: string
+  contributing_factors: []
+  could_have_prevented: string
+
+  # Impact
+  lessons_extracted: []   # SCAR IDs
+  gear_lost: []
+  bonds_broken: []
+  agents_affected: []     # Who reacted
+
+  # Memorial
+  last_words: string|null
+  remembered_for: string

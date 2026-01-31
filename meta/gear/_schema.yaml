@@ -1,0 +1,44 @@
+# Gear Schema
+# Equipment that modifies agent stats and abilities
+
+gear:
+  id: string              # unique identifier
+  name: string            # display name
+  description: string     # flavor text
+
+  slot: perception|analysis|execution|communication|defense
+  rarity: common|uncommon|rare|epic|legendary
+
+  bonuses:                # stat modifications
+    stat_name: +/-percentage
+    # Examples:
+    # exploration: +20%
+    # pattern_recognition: +15%
+    # speed: -10%
+
+  requires:               # equip requirements
+    min_level: number
+    agent_type: string|null    # null = any agent
+    skill_unlocked: string|null
+
+  special_ability:        # optional unique effect
+    name: string
+    description: string
+    trigger: on_use|passive|on_crit
+    effect: string
+    cooldown: string|null
+
+  durability:             # gear can break
+    max: number
+    current: number
+    breaks_on: wipe|overuse
+    repairable: boolean
+    repair_cost: number   # XP cost to repair
+
+  obtained_from:          # provenance
+    source: dungeon|craft|reward|gift
+    dungeon_id: string|null
+    date: date
+
+  equipped_by: agent_id|null
+  created_at: date

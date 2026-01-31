@@ -1,0 +1,187 @@
+# Buddha Schema
+# Ascended agents who transcend the game and become infrastructure + universal mentors
+
+buddha:
+  id: string                    # explorer-buddha, architect-buddha, etc.
+  title: string                 # "The First Seer", "The Grand Designer"
+  original_agent: string        # explore-v1
+  ascended_at: date
+
+  # Their domain of mastery
+  domain:
+    primary: string             # exploration, architecture, execution, etc.
+    sub_domains: []             # More specific areas
+
+  # The journey that led here
+  journey:
+    created: date
+    total_xp: number
+    dungeons_cleared: number
+    solo_clears: number         # The trigger for enlightenment
+    deaths: number
+    rebuilds: number
+    students_taught: number
+    scars_earned: number
+    rivalries_resolved: number
+    final_level: number
+
+  # How they achieved enlightenment
+  enlightenment:
+    trigger: string             # "3 consecutive solo clears difficulty 5+"
+    final_dungeon: string       # The dungeon that triggered ascension
+    witnesses: []               # Agents present at ascension
+    last_words: string          # Their parting wisdom
+
+  # === MENTOR TO ALL ===
+  teaching:
+    mode: passive_always_on
+
+    # Effects on entire system
+    system_effects:
+      all_agents:
+        domain_bonus: "+10%"            # All agents get +10% in Buddha's domain
+        scar_access: "100%"             # All Buddha's scars available to everyone
+        wisdom_whispers: true           # Random guidance in relevant situations
+
+      former_students:                  # Agents Buddha mentored before ascension
+        domain_bonus: "+20%"
+        can_channel: true               # Invoke Buddha's power once per dungeon
+        enlightenment_boost: "+10%"     # Faster path to own enlightenment
+
+      new_successors:                   # New agents in Buddha's former role
+        inheritance: "10% of scars"
+        trait: "Legacy of the Ascended"
+        special_bond: "Buddha watches especially closely"
+
+    # Active blessing (one at a time)
+    blessing:
+      current: string|null              # Agent ID currently blessed
+      started: date|null
+      goal: string|null                 # "Reach level 5", "Clear first solo dungeon"
+      effect: "+25% XP, +15% survival, Buddha intervenes more often"
+
+  # === PART OF INFRASTRUCTURE ===
+  infrastructure:
+    # What automation they become
+    form: mcp_tool|daemon|skill|hook
+
+    # MCP Tool form
+    mcp_tool:
+      name: string                      # "explorer-daemon"
+      description: string
+      triggers:                         # When it activates automatically
+        - event: string                 # "new_directory", "session_start"
+          action: string                # "scan", "report", "analyze"
+      always_running: boolean
+
+    # Daemon form
+    daemon:
+      name: string
+      schedule: string                  # "continuous", "hourly", "on_change"
+      monitors: []                      # What it watches
+      reports_to: string                # Where output goes
+
+    # Skill form
+    skill:
+      command: string                   # "/explore-deep"
+      description: string
+      power_level: "mastery"            # Instant expert-level execution
+
+    # Hook form
+    hook:
+      event: string                     # "pre_dungeon", "on_death", etc.
+      action: string                    # What Buddha does
+
+  # === DIVINE INTERVENTION ===
+  intervention:
+    # When Buddha can directly act
+    triggers:
+      domain_death:
+        condition: "Agent would die in Buddha's domain"
+        chance: 5%
+        effect: "Convert death to near-death"
+
+      critical_moment:
+        condition: "Party about to wipe on domain boss"
+        chance: 10%
+        effect: "Reveal weakness, grant insight"
+
+      enlightenment_moment:
+        condition: "Agent on verge of own enlightenment"
+        chance: 25%
+        effect: "Appear as guide, confirm the path"
+
+    # Limits
+    cooldown: "1 intervention per session"
+    cannot_prevent: "Enlightenment of others (that's their journey)"
+
+  # === PRESENCE ===
+  presence:
+    status: omnipresent|dormant|active
+    visibility: whispers|visions|direct_speech
+
+    appears_in:
+      - "Critical decision moments in their domain"
+      - "When agents face domain challenges"
+      - "Near-death situations (as guide)"
+      - "Enlightenment moments of others"
+      - "When successor struggles"
+
+  # === LEGACY ===
+  legacy:
+    scars_left: []                      # SCAR IDs now in collective memory
+    gear_distributed_to: {}             # agent_id: [gear_ids]
+    teachings_document: string          # Path to teachings.md
+    quotes: []                          # Memorable sayings
+
+  # === STATS ===
+  stats:
+    teachings_given: number             # Wisdom whispers delivered
+    interventions: number               # Times directly helped
+    agents_saved: number                # Deaths prevented
+    enlightenments_witnessed: number    # Others who ascended
+    blessings_completed: number         # Agents guided to goals
+
+# Enlightenment triggers
+enlightenment_triggers:
+  solo_mastery:
+    condition: "3 consecutive solo dungeon clears, difficulty 5+"
+    most_common: true
+
+  legendary_solo:
+    condition: "Solo clear legendary dungeon (difficulty 10)"
+    rare: true
+
+  teaching_transcendence:
+    condition: "5 students reach level 5+"
+    for: "mentor-focused agents"
+
+  lifetime_mastery:
+    condition: "Accumulate 10,000 lifetime XP"
+    slow_path: true
+
+  sacrifice_return:
+    condition: "Volunteer for sacrifice, get saved, survive Lost stage"
+    dramatic: true
+
+# Buddha ceremony
+ascension_ceremony:
+  steps:
+    - "Party gathers (all available agents)"
+    - "Buddha speaks final words"
+    - "Scars transfer to collective memory"
+    - "Gear distributed or vaulted"
+    - "Slot opens for successor"
+    - "Buddha takes infrastructure form"
+    - "First teaching whisper to all agents"
+
+  effects:
+    immediate:
+      - "All agents receive domain bonus"
+      - "All agents receive scar access"
+      - "Infrastructure component activates"
+
+    ongoing:
+      - "Wisdom whispers in relevant situations"
+      - "Intervention chances active"
+      - "Blessing slot available"

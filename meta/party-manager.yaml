@@ -1,0 +1,154 @@
+# Party Manager Configuration
+# Handles team composition, success calculation, rescue coordination
+
+version: "1.0.0"
+updated_at: "2026-02-01"
+
+# Success rate calculation
+success_formula:
+  description: |
+    success_rate = (
+      coverage * 0.4 +           # How well party stats match dungeon requirements
+      synergy_bonus * 0.25 +     # Pair/triple synergies
+      level_factor * 0.2 +       # Average level vs dungeon min_level
+      gear_bonus * 0.15          # Equipped gear bonuses
+    ) * difficulty_modifier
+
+  difficulty_modifiers:
+    1: 1.0
+    2: 0.95
+    3: 0.90
+    4: 0.85
+    5: 0.80
+    6: 0.75
+    7: 0.70
+    8: 0.65
+    9: 0.60
+    10: 0.55
+
+# Time estimation
+time_formula:
+  description: |
+    time = base_time / speed_mult / synergy_mult * retry_factor
+
+    speed_mult = party.avg_relevant_stat / 100
+    synergy_mult = 1.0 + (synergy_bonus * 0.5)
+    retry_factor = 1.0 + ((1 - success_rate) * 2)
+
+# Party composition rules
+composition:
+  max_party_size: 5
+  min_party_size: 1
+
+  role_coverage:
+    required: []  # No hard requirements
+    recommended:
+      exploration: "At least one agent with explore stat > 50"
+      planning: "Architect for dungeons with architecture requirement > 30%"
+      execution: "Coder for dungeons with execution requirement > 40%"
+
+# Agent stats mapping (base stats before gear/level)
+agent_base_stats:
+  explore:
+    exploration: 85
+    architecture: 20
+    execution: 30
+    research: 60
+    communication: 25
+
+  architect:
+    exploration: 40
+    architecture: 90
+    execution: 35
+    research: 50
+    communication: 45
+
+  coder:
+    exploration: 25
+    architecture: 45
+    execution: 95
+    research: 35
+    communication: 20
+
+  scholar:
+    exploration: 60
+    architecture: 50
+    execution: 20
+    research: 90
+    communication: 55
+
+  bash:
+    exploration: 30
+    architecture: 25
+    execution: 90
+    research: 20
+    communication: 40
+
+  designer:
+    exploration: 45
+    architecture: 70
+    execution: 75
+    research: 40
+    communication: 50
+
+  tester:
+    exploration: 55
+    architecture: 40
+    execution: 60
+    research: 50
+    communication: 35
+
+  researcher:
+    exploration: 70
+    architecture: 30
+    execution: 25
+    research: 95
+    communication: 45
+
+  messenger:
+    exploration: 35
+    architecture: 25
+    execution: 50
+    research: 30
+    communication: 95
+
+  gamemaster:
+    exploration: 50
+    architecture: 60
+    execution: 40
+    research: 45
+    communication: 80
+
+# Rescue mission configuration
+rescue:
+  window_hours: 2           # Time before degradation starts
+
+  mission_generation:
+    difficulty_reduction: 0.5  # Rescue is easier (cleared rooms)
+    time_multiplier: 0.5       # Faster than original
+    party_size_required: 2     # Minimum rescuers
+
+  success_modifiers:
+    bonded_rescuer: +20%      # Rescuer has bond with downed agent
+    mentor_rescuing_student: +30%
+    rival_rescuing_rival: +15%  # Surprising but effective
+
+  rewards:
+    rescuer_xp: 15
+    bond_formed: "brothers_in_arms"
+    rescued_keeps_xp: true
+
+# Auto-approve settings
+auto_approve:
+  enabled: false  # Start with manual approval
+  conditions:
+    min_success_chance: 80%
+    max_time_minutes: 20
+    owner_not_busy: true
+
+# Notification settings
+notifications:
+  wipe_alert: immediate
+  degradation_warning: hourly
+  rescue_deadline: "30 min before"
+  agent_desire: "session_start"

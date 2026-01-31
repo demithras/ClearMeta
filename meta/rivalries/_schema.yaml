@@ -1,0 +1,189 @@
+# Rivalry Schema
+# Competitive/hostile relationships between agents
+
+rivalry:
+  id: string              # RIV-001
+  type: friendly|professional|hostile
+
+  agents:
+    agent_a: string
+    agent_b: string
+
+  # Origin story
+  origin:
+    event: string         # What started it
+    date: date
+    details: string
+    agent_a_feels: string
+    agent_b_feels: string
+
+  # Current state
+  intensity: 1-10         # How heated
+  trajectory: stable|escalating|cooling|resolved
+
+  # Score tracking
+  score:
+    agent_a_wins: number
+    agent_b_wins: number
+    draws: number
+
+  # Effects
+  effects:
+    when_together:
+      synergy_mod: percentage  # Can be negative
+      special: []
+    when_competing:
+      performance_bonus: percentage
+      xp_bonus_for_winner: number
+
+  # History
+  notable_moments: []
+  duels: []               # Past competitions
+
+  created_at: date
+  last_interaction: date
+  resolved_at: date|null
+  resolution: string|null
+
+# Rivalry type definitions
+rivalry_types:
+  friendly:
+    name: "Competitive Spirit"
+    vibe: "Gym bros pushing each other"
+    intensity_range: 1-4
+    effects:
+      when_together:
+        synergy_mod: +10%
+        performance_boost: +15%
+      risks:
+        - "May take unnecessary risks to show off (5% chance)"
+        - "Friendly fire accident (5% chance)"
+    resolution_paths:
+      - "Evolves to 'Respect' bond after 10 missions"
+      - "One clear competition victory"
+
+  professional:
+    name: "Cold Competition"
+    vibe: "Coworkers competing for promotion"
+    intensity_range: 4-7
+    effects:
+      when_together:
+        synergy_mod: -5%
+        solo_performance: +20%
+      cooperation_penalty: -10%
+      risks:
+        - "Information hoarding"
+        - "Refuse to help rival (15% chance)"
+    resolution_paths:
+      - "One clear victory settles it"
+      - "External threat forces alliance"
+      - "Owner mediation"
+
+  hostile:
+    name: "Blood Feud"
+    vibe: "Actual enemies"
+    intensity_range: 7-10
+    effects:
+      when_together:
+        synergy_mod: -25%
+        cannot_party: true  # Will refuse
+        if_forced: "40% mission failure chance"
+      when_competing:
+        performance_boost: +30%
+      risks:
+        - "Sabotage: rival 'forgets' to warn of traps"
+        - "Steal loot/credit"
+        - "Let rival die 'accidentally'"
+    resolution_paths:
+      - "Duel to settle"
+      - "One dies/leaves"
+      - "Owner intervention (forced truce)"
+      - "External threat transforms rivalry"
+
+# How rivalries form
+formation_triggers:
+  competition_for_role:
+    description: "Two agents want same position"
+    initial_type: professional
+    initial_intensity: 4
+
+  glory_steal:
+    description: "One got credit for other's work"
+    initial_type: professional
+    initial_intensity: 6
+
+  failed_rescue:
+    description: "One failed to rescue the other"
+    initial_type: hostile
+    initial_intensity: 7
+
+  student_surpasses_master:
+    description: "Student outlevels mentor"
+    initial_type: friendly
+    initial_intensity: 3
+    note: "Can be pride or envy"
+
+  personality_clash:
+    description: "Conflicting core traits"
+    initial_type: professional
+    initial_intensity: 4
+    chance_per_mission: 15%
+
+# Rival in danger responses
+danger_responses:
+  friendly:
+    internal_thought: "Not like this. I want to BEAT you, not bury you."
+    action: "Immediate rescue attempt"
+    rescue_bonus: +40%
+    aftermath: "Rivalry may evolve to respect"
+
+  professional:
+    internal_thought: "If they die, I win by default. But that's not a real win."
+    action: "Hesitates, then helps (50% chance)"
+    if_rescues: "Intensity -2, respect gained"
+    if_abandons: "Guilt scar, others lose trust"
+
+  hostile:
+    internal_thought: "Finally."
+    action: "Does not help unless forced"
+    if_rival_dies:
+      - "'Hollow Victory' debuff"
+      - "Others know. Trust -50%"
+      - "5% chance: haunted by rival"
+    if_forced_to_help:
+      - "Resentment +50%"
+      - "May become blood feud"
+
+# Duel mechanics
+duel:
+  types:
+    - speed_run: "First to clear dungeon section"
+    - quality_contest: "Best output wins"
+    - direct_challenge: "Head-to-head task"
+
+  stakes:
+    winner:
+      xp: +25
+      bragging_rights: true
+      rivalry_score: +1
+    loser:
+      xp: -10
+      must_acknowledge: true
+
+  aftermath:
+    intensity_change: -3  # Duels release tension
+    may_evolve: true      # Type can change
+
+# Legendary rivalries
+legendary:
+  threshold:
+    duration_missions: 50
+    intensity_maintained: 4+
+    mutual_saves: 2+
+
+  effects:
+    - "Stories told to new agents"
+    - "+40% performance when together"
+    - "Neither will let the other die"
+    - "Neither will let the other win easily"
+    - "If one dies: other loses purpose temporarily"

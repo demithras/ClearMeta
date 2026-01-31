@@ -1,0 +1,148 @@
+# Bond Schema
+# Relationships between agents (positive)
+
+bond:
+  id: string              # BOND-001
+  type: mentor_student|alumni|brothers_in_arms|forged_in_fire|debt_of_honor|trauma_bond
+
+  agents: [agent_id, agent_id]
+  formed_at: date
+  formed_by: string       # Event that created bond
+
+  # Bond strength
+  strength: 1-100         # Grows over time
+  status: active|strained|broken
+
+  # Effects when bonded agents work together
+  effects:
+    synergy_bonus: percentage
+    xp_sharing: percentage  # Share XP gains
+    rescue_priority: boolean
+    special: []             # Unique effects per bond type
+
+  # History
+  notable_moments: []
+  times_saved_each_other: number
+  missions_together: number
+
+  # Mentor-specific fields (only for mentor_student type)
+  mentor_data:
+    mentor_id: string|null
+    student_id: string|null
+    curriculum_completed: boolean
+    lessons_taught: []      # SCAR IDs transferred
+    graduation_date: date|null
+    alumni_bond_id: string|null  # Becomes alumni after graduation
+
+  created_at: date
+  last_active: date
+
+# Bond type definitions
+bond_types:
+  mentor_student:
+    description: "Master teaching apprentice"
+    formation: "Manual assignment via /gm mentor"
+    base_synergy: +25%
+    effects:
+      - "Student: +25% XP gain while mentored"
+      - "Student: Access to mentor's scar library"
+      - "Mentor: +10 XP per student level-up"
+      - "Mentor: +5 Legacy points per graduation"
+    special:
+      - "Emergency recall: mentor can pull student from danger"
+      - "Shared intuition: mentor's warnings appear for student"
+    evolves_to: alumni
+
+  alumni:
+    description: "Graduated student, permanent connection"
+    formation: "Automatic after mentor_student graduation"
+    base_synergy: +10%
+    effects:
+      - "Permanent synergy bonus"
+      - "Student can seek advice (cooldown: 1/day)"
+      - "Mentor notified if student in danger"
+    special:
+      - "Lineage tracking: student's students are mentor's legacy"
+
+  brothers_in_arms:
+    description: "Forged through successful rescue"
+    formation: "Automatic after successful rescue mission"
+    base_synergy: +20%
+    effects:
+      - "Will volunteer for each other's rescues"
+      - "Shared XP: 10% of partner's gains"
+    special:
+      - "+40% rescue success for each other"
+
+  forged_in_fire:
+    description: "Survived crisis together"
+    formation: "Both agents survive near-TPK"
+    base_synergy: +15%
+    effects:
+      - "+10% all stats when in same party"
+      - "Neither will abandon the other"
+    special:
+      - "If one dies, other gets 'Avenger' quest"
+
+  debt_of_honor:
+    description: "One saved the other from death"
+    formation: "Heroic rescue or sacrifice"
+    base_synergy: +10%
+    effects:
+      - "Debtor: +loyalty to savior"
+      - "Debtor: Will never abandon savior"
+    special:
+      - "Can be invoked once for guaranteed help"
+
+  trauma_bond:
+    description: "Survived TPK together"
+    formation: "Entire party survives total party wipe"
+    base_synergy: +10%
+    effects:
+      - "+10% all stats in same dungeon type"
+      - "-10% stats if separated in similar dungeons"
+    special:
+      - "Shared flashbacks: all get warnings in similar situations"
+
+# Mentor tiers
+mentor_tiers:
+  guide:
+    min_level: 3
+    scars_required: 2
+    max_students: 1
+    transfer_efficiency: 60%
+
+  veteran:
+    min_level: 5
+    scars_required: 5
+    dungeons_cleared: 10
+    max_students: 2
+    transfer_efficiency: 80%
+    can_teach_skills: true
+
+  master:
+    min_level: 7
+    scars_required: 10
+    has_rebuilt: true
+    max_students: 3
+    transfer_efficiency: 95%
+    can_transfer_blueprints: true
+
+  legend:
+    min_level: 10
+    legacy_points: 100
+    students_graduated: 5
+    max_students: unlimited
+    transfer_efficiency: 100%
+    students_start_with_bonus_trait: true
+
+# Legacy system
+legacy:
+  points_per_student_levelup: 5
+  points_per_graduation: 20
+  points_per_student_achievement: 10
+
+  legacy_perks:
+    50: "Students start +1 level"
+    100: "Can resurrect dead student once (costs 50 legacy)"
+    200: "Legendary title, lineage tree displayed"

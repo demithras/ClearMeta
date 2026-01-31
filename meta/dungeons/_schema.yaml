@@ -1,0 +1,50 @@
+# Dungeon Schema
+# Each dungeon is a complex multi-step task with rooms, boss, and loot
+
+dungeon:
+  id: string              # unique identifier
+  name: string            # display name
+  description: string     # flavor text
+  difficulty: 1-10        # affects success rate, loot quality
+  min_level: number       # minimum agent level to attempt
+
+  requirements:           # what stats are needed (weights sum to 1.0)
+    exploration: 0.0-1.0
+    architecture: 0.0-1.0
+    execution: 0.0-1.0
+    research: 0.0-1.0
+    communication: 0.0-1.0
+
+  rooms:                  # sequential challenges
+    - id: string
+      name: string
+      type: exploration|puzzle|combat|boss
+      description: string
+      success_criteria: string
+      failure_consequence: string
+
+  loot_table:
+    common:               # 60% drop rate
+      - type: xp|gear|knowledge
+        value: string|number
+    uncommon:             # 30% drop rate
+      - type: skill_unlock|blueprint
+        value: string
+    rare:                 # 9% drop rate
+      - type: gear
+        value: string
+        rarity: rare
+    epic:                 # 1% drop rate
+      - type: create_tool
+        trigger: skill-farm
+
+  drop_modifiers:
+    speed_bonus: "+5% rare chance per room under par"
+    no_errors: "+10% uncommon -> rare upgrade"
+    creative_solution: "guaranteed blueprint"
+
+  base_time_minutes: number
+  created_at: date
+  times_attempted: number
+  times_cleared: number
+  agents_died_here: []

@@ -1,0 +1,47 @@
+# Scar Schema
+# Lessons learned from death and near-death experiences
+
+scar:
+  id: string              # SCAR-001, SCAR-002, etc.
+  type: death_lesson|near_death|witnessed|inherited
+
+  date: date
+  source_agent: string    # Who died/almost died
+  source_agent_version: number  # v1, v2 if rebuilt
+
+  # Where it happened
+  dungeon_id: string
+  room_id: string
+  room_name: string
+
+  # What happened
+  incident:
+    what: string          # Description of failure
+    why: string           # Root cause analysis
+    fatal_mistake: string # The key error
+
+  # The lesson
+  lesson:
+    title: string         # Short memorable title
+    description: string   # Full explanation
+
+  # How it affects agents
+  effects:
+    global:               # Affects all agents
+      - trigger: string   # When this activates
+        action: string    # What happens (warn, stat_mod, etc.)
+        stat_mod: string|null
+
+    specific:             # Affects specific agents
+      agent_id:
+        - effect: string
+        - effect: string
+
+  # Tracking
+  learned_by: []          # Agent IDs who know this scar
+  times_triggered: number # How often it prevented mistakes
+  deaths_prevented: number
+  effectiveness: percentage
+
+  created_at: date
+  last_triggered: date|null

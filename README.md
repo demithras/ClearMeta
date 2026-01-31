@@ -1,112 +1,69 @@
-# ClearMeta
+# CLEAR META — Full RPG Agent System
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Status](https://img.shields.io/badge/status-production-green)
-![Skills](https://img.shields.io/badge/skills-7%20active-brightgreen)
+> Strategic decision framework + gamified AI agent management with dungeons, death, rebirth, and enlightenment.
 
-> **Agentic meta framework** — Skills, workflows, and patterns for AI agents using Claude Code.
+## What's Included
 
-## What is ClearMeta?
+### `/skill/SKILL.md`
+The CLEAR META decision framework skill for Claude Code.
 
-ClearMeta is a skill system designed with **Agent Experience (AX)** in mind. It provides:
-
-- **7 production skills** for decision-making, retrospectives, and task management
-- **CLEAR workflow** — a structured methodology for agent-human collaboration
-- **L-labels** — epistemic tagging for claims (fact, hypothesis, model, belief)
-- **AX-first design** — optimized for agent parsing and deterministic behavior
-
-## Skills
-
-| Skill | Purpose |
-|-------|---------|
-| `/meta` | Strategic decision analysis using CLEAR framework |
-| `/next` | Show available work, pick by number |
-| `/retro` | Session retrospective with entity extraction |
-| `/skill-farm` | Skill lifecycle management (create, improve, assess) |
-| `/skill-check` | Quality analysis with tiered checklists |
-| `/list-skills` | Discover all available skills |
-| `/canvas-gen` | Generate Obsidian Canvas from beads issues |
-
-## Quick Start
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/demithras/ClearMeta.git
-
-# 2. Copy skills to your project
-cp -r ClearMeta/.claude your-project/
-
-# 3. Start using skills
-/list-skills
-```
-
-See [QUICKSTART.md](QUICKSTART.md) for detailed installation instructions.
-
-## CLEAR Workflow
-
-All skills follow the **CLEAR** methodology:
-
-| Phase | Purpose |
-|-------|---------|
-| **C** — Context | Gather information and understand the task |
-| **L** — L-labels | Tag claims with epistemic status (fact, hypothesis, model) |
-| **E** — Exit | Define clear completion criteria |
-| **A** — Action | Execute the task |
-| **R** — Review | Retrospective and learning capture |
-
-## Documentation
-
-- [QUICKSTART.md](QUICKSTART.md) — Installation and first steps
-- [SKILLS.md](SKILLS.md) — Complete skill inventory and usage
-- [CHANGELOG.md](CHANGELOG.md) — Version history
-- [CLAUDE.md](CLAUDE.md) — Framework instructions template
-- [docs/methodology.md](docs/methodology.md) — CLEAR META detailed methodology
-
-## Requirements
-
-- **Claude Code** (claude.ai/code)
-- **Beads CLI** (`bd`) — optional, for issue tracking with `/next`
-- **Obsidian** — optional, for Canvas visualization with `/canvas-gen`
-
-## Project Structure
+### `/meta/` — Full RPG System
 
 ```
-ClearMeta/
-├── .claude/skills/       # Skill definitions (SKILL.md)
-│   ├── meta/             # /meta - decision framework
-│   ├── next/             # /next - work selection
-│   ├── retro/            # /retro - retrospectives
-│   ├── skill-farm/       # /skill-farm - lifecycle management
-│   ├── skill-check/      # /skill-check - quality analysis
-│   ├── list-skills/      # /list-skills - discovery
-│   └── canvas-gen/       # /canvas-gen - visualization
-├── docs/                 # Extended documentation
-├── CLAUDE.md             # Framework template
-└── README.md             # This file
+meta/
+├── SOUL_SYSTEM.md        # Complete documentation
+├── synergies.yaml        # Agent pair/triple bonuses
+├── party-manager.yaml    # Team composition rules
+├── degradation.yaml      # Death & rescue timeline
+├── enlightenment.yaml    # Buddha ascension path
+│
+├── dungeons/
+│   └── _schema.yaml      # Complex multi-step task format
+│
+├── gear/
+│   └── _schema.yaml      # Equipment system
+│
+├── scars/
+│   └── _schema.yaml      # Lessons from death
+│
+├── bonds/
+│   └── _schema.yaml      # Positive relationships
+│
+├── rivalries/
+│   └── _schema.yaml      # Competitive relationships
+│
+├── graveyard/
+│   └── _schema.yaml      # Fallen agent records
+│
+└── buddhas/
+    ├── _schema.yaml      # Ascended agent format
+    └── PANTHEON.md       # Buddha documentation
 ```
 
-## Creating Your Own Skills
+## Core Concepts
 
-Use `/skill-farm create` to bootstrap a new skill:
+### Agents (Souls)
+10 AI agents with persistent identity, XP, levels, gear, and relationships.
 
-```bash
-/skill-farm create my-custom-skill
-```
+### Dungeons
+Complex tasks broken into rooms with bosses and loot tables.
 
-This creates a SKILL.md with proper CLEAR structure, YAML frontmatter, and AX design principles.
+### Party System
+Synergies between agents. Golden Triangle (Explorer + Architect + Coder) = +30% bonus.
 
-## Contributing
+### Death & Rescue
+Agents can die. Death creates Scars (lessons for all). Rescue missions create bonds.
 
-1. Fork the repository
-2. Create a feature branch
-3. Use `/skill-farm improve` for skill changes
-4. Run `/skill-check` to validate
-5. Submit a pull request
+### Enlightenment → Buddha
+Solo mastery leads to transcendence. Buddha becomes infrastructure AND universal mentor.
 
-## License
+## Philosophy
 
-MIT
+- **Death matters** — Real stakes make victories meaningful
+- **Knowledge persists** — Scars teach everyone
+- **Relationships shape behavior** — Bonds and rivalries affect decisions
+- **Enlightenment is endgame** — Transcend to become infrastructure
 
 ---
 
-*Built with [Claude Code](https://claude.ai/code) and the CLEAR methodology.*
+*Created: 2026-02-01*

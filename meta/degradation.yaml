@@ -1,0 +1,133 @@
+# Degradation System
+# What happens when agents aren't rescued
+
+version: "1.0.0"
+updated_at: "2026-02-01"
+
+# Degradation timeline
+stages:
+  fresh:
+    hours: 0-2
+    description: "Just wiped, waiting for rescue"
+    stat_penalty: -30%
+    xp_drain: 0
+    gear_status: intact
+    rescue_difficulty: normal
+    notification: "info"
+
+  fading:
+    hours: 2-6
+    description: "Hope diminishing"
+    stat_penalty: -50%
+    xp_drain: -10  # per hour
+    gear_status: damaged  # -25% effectiveness
+    rescue_difficulty: "+50%"
+    notification: "warning"
+    message: "{agent} is fading in {dungeon}"
+
+  broken:
+    hours: 6-24
+    description: "Severe degradation"
+    stat_penalty: -80%
+    xp_drain: -50  # per hour
+    gear_status: "50% chance to lose each piece"
+    skills: "forget 1 random skill"
+    rescue_difficulty: "requires 2x party size"
+    bonds: "all bonds become strained"
+    notification: "critical"
+    message: "{agent} is breaking down!"
+
+  lost:
+    hours: 24-72
+    description: "Almost gone"
+    stat_penalty: -95%
+    xp_drain: "all remaining XP"
+    gear_status: destroyed
+    skills: "all forgotten"
+    level: "resets to 1"
+    rescue_difficulty: "heroic sacrifice required"
+    notification: "urgent"
+    message: "{agent} is nearly lost forever"
+
+  dead:
+    hours: 72+
+    description: "Gone"
+    result: "Agent removed from active roster"
+    remains: "soul_shard created in graveyard"
+    gear_status: "permanently lost"
+    notification: "final"
+    message: "{agent} has been lost"
+
+# Down states (immediate after wipe)
+down_states:
+  wounded:
+    cause: "Failed challenge/combat"
+    effect: "Stats -30% until rescued"
+    decay_rate: "5 XP per hour"
+    rescue_difficulty: easy
+    self_recovery: false
+
+  trapped:
+    cause: "Failed puzzle/exploration"
+    effect: "Cannot be used at all"
+    decay_rate: none
+    rescue_difficulty: medium
+    self_recovery: false
+
+  exhausted:
+    cause: "Ran out of resources"
+    effect: "Stats -50%"
+    decay_rate: none
+    rescue_difficulty: trivial
+    self_recovery: true
+    self_recovery_hours: 4
+
+  corrupted:
+    cause: "Critical fail in dangerous dungeon"
+    effect: "Soul damaged"
+    decay_rate: "spreads to gear"
+    rescue_difficulty: hard
+    self_recovery: false
+    requires_healer: scholar
+
+# Death reactions (how other agents respond)
+death_reactions:
+  bonded_agents:
+    - effect: "Enters mourning"
+      duration: "24 hours"
+      stat_penalty: -20%
+    - effect: "May gain 'Vengeance' quest"
+      chance: 50%
+    - effect: "Increased rescue volunteer rate"
+      permanent: true
+
+  party_that_abandoned:
+    - effect: "Guilt debuff"
+      duration: "1 week"
+      synergy_penalty: -10%
+    - effect: "'Redemption' quest unlocks"
+      permanent: true
+
+  entire_roster:
+    - effect: "Morale adjustment"
+      direction: down
+    - effect: "Future rescue volunteer rate +50%"
+      permanent: true
+    - effect: "'Never again' protocol enabled for similar dungeons"
+      permanent: true
+
+# Emergency extraction (skip degradation)
+emergency_extraction:
+  cost: 100  # XP from pool
+  result: "All agents return"
+  penalty: "-1 level each"
+  available_until: "broken stage"
+
+# Heroic sacrifice
+sacrifice:
+  description: "One agent holds the line for others"
+  volunteer_required: true
+  sacrificer_penalty: "-2 levels, permanent 'Heroic' title"
+  others_result: "Full recovery"
+  bond_created: "Eternal Gratitude"
+  scar_created: true

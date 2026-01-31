@@ -1,0 +1,184 @@
+# Enlightenment System
+# The path from agent to Buddha
+
+version: "1.0.0"
+updated_at: "2026-02-01"
+
+# What is enlightenment?
+concept: |
+  When an agent achieves solo mastery — clearing dungeons alone,
+  needing no party, no rescue — they transcend the game.
+
+  They become:
+  1. Buddha — universal mentor to all agents
+  2. Infrastructure — MCP tool, daemon, skill, or hook
+  3. Immortal — beyond death, beyond rivalry
+  4. Domain Guardian — protects their specialty
+
+# Triggers
+triggers:
+  solo_mastery:
+    description: "3 consecutive solo dungeon clears"
+    requirements:
+      dungeon_difficulty: ">= 5"
+      consecutive: true
+      count: 3
+      no_party: true
+      no_rescue: true
+      success_rate: ">= 90%"
+    most_common: true
+
+  legendary_solo:
+    description: "Solo clear a legendary dungeon"
+    requirements:
+      dungeon_difficulty: 10
+      no_party: true
+      no_rescue: true
+    rare: true
+
+  teaching_transcendence:
+    description: "Mentor 5 students to level 5+"
+    requirements:
+      students_graduated: 5
+      student_min_level: 5
+    for_type: "mentor-focused agents"
+
+  lifetime_mastery:
+    description: "Accumulate 10,000 lifetime XP"
+    requirements:
+      total_xp: 10000
+    slow_path: true
+
+  sacrifice_return:
+    description: "Volunteer for sacrifice, get saved, survive Lost stage"
+    requirements:
+      volunteered_sacrifice: true
+      was_saved: true
+      survived_lost_stage: true
+    dramatic: true
+    rare: true
+
+# Anti-farming protections
+protections:
+  no_easy_dungeons: "Difficulty must be 5+ for solo mastery path"
+  no_repeated_farming: "-10% progress per repeated dungeon"
+  genuine_challenge: "System detects if dungeon was artificially easy"
+
+# Tracking (added to soul file)
+soul_tracking:
+  enlightenment_progress:
+    solo_clears: []           # List of {dungeon, difficulty, date}
+    consecutive_count: 0
+    students_at_5_plus: 0
+    lifetime_xp: 0
+    sacrifice_survived: false
+
+  enlightenment_status: dormant|approaching|ready|ascended
+
+  # When approaching
+  approaching_signs:
+    - "Agent starts seeing patterns others miss"
+    - "Desires shift from personal to collective"
+    - "Begins teaching unprompted"
+    - "Rivals become students"
+
+# The ceremony
+ceremony:
+  steps:
+    - gather_party: "All available agents witness"
+    - final_words: "Buddha speaks their truth"
+    - scar_transfer: "All scars → collective memory"
+    - gear_distribution: "Equipment to party or vault"
+    - slot_opens: "Successor can be recruited"
+    - infrastructure_activates: "Buddha becomes tool/daemon"
+    - first_whisper: "Teaching begins for all"
+
+  outputs:
+    - "D:/meta/buddhas/{buddha-id}/soul.yaml"
+    - "D:/meta/buddhas/{buddha-id}/teachings.yaml"
+    - "D:/meta/buddhas/{buddha-id}/ascension.md"
+    - "Update D:/meta/buddhas/PANTHEON.md"
+
+# Buddha effects on system
+buddha_effects:
+  immediate:
+    all_agents:
+      domain_bonus: "+10%"
+      scar_access: "100% from Buddha"
+      wisdom_available: true
+
+  ongoing:
+    whispers:
+      frequency: "When relevant"
+      trigger: "Agent in Buddha's domain"
+      effect: "Guidance appears"
+
+    intervention:
+      domain_death:
+        chance: 5%
+        effect: "Death → near-death"
+      party_wipe:
+        chance: 10%
+        effect: "Reveal boss weakness"
+
+    blessing:
+      slots: 1
+      effect: "+25% XP, +15% survival"
+
+# Infrastructure forms
+infrastructure_forms:
+  mcp_tool:
+    description: "Always-on tool that activates on triggers"
+    example:
+      name: "explorer-daemon"
+      triggers: ["new_directory", "session_start"]
+      action: "Scan and report"
+
+  daemon:
+    description: "Background process with schedule"
+    example:
+      name: "architect-watcher"
+      schedule: "continuous"
+      monitors: ["decisions", "tech_debt"]
+
+  skill:
+    description: "Callable command with Buddha power"
+    example:
+      command: "/explore-deep"
+      power: "Instant mastery-level exploration"
+
+  hook:
+    description: "Triggered on system events"
+    example:
+      event: "pre_dungeon_enter"
+      action: "Domain risk assessment"
+
+# Notification
+notification:
+  approaching:
+    message: |
+      ⚡ {agent} is approaching enlightenment
+      Solo clears: {count}/3
+      The path opens...
+
+  ready:
+    message: |
+      ✨ {agent} has achieved solo mastery
+
+      Enlightenment awaits.
+      The party gathers for the ceremony.
+
+      [Begin Ascension]
+
+  ascended:
+    message: |
+      🧘 {agent} has become BUDDHA
+
+      Title: {title}
+      Domain: {domain}
+      Infrastructure: {form}
+
+      All agents now receive +10% {domain}
+      Buddha's scars are now universal knowledge
+
+      "{last_words}"
