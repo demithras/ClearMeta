@@ -1,0 +1,84 @@
+# Dungeon Schema
+# Complex multi-step tasks with rooms and checkpoints
+
+dungeon:
+  id: string                  # Unique identifier
+  name: string                # Display name
+  description: string         # What this dungeon achieves
+  difficulty: 1-10            # 1=easy, 10=legendary
+
+  # Requirements
+  min_level: number           # Minimum agent level
+  required_skills: []         # Skills needed (at capable+)
+
+  # Rooms (sequential steps)
+  rooms:
+    - id: string
+      name: string
+      type: exploration|puzzle|boss|checkpoint
+      description: string
+
+      # Who handles this room
+      assigned_agent: string|null
+      required_skill: string
+
+      # Exit condition
+      exit_criteria:
+        done_when: string
+        deliverable: string
+
+      # Rewards
+      rewards:
+        xp: number
+        skill_uses: []        # Skills that get +1 use
+
+  # Overall rewards
+  completion_rewards:
+    xp_per_agent: number
+    skills_unlocked: []
+    achievements: []
+
+  # Metadata
+  created_at: date
+  completed_at: date|null
+  attempts: number
+
+# Example dungeon:
+# ```yaml
+# id: "ci-cd-setup"
+# name: "The Pipeline Forge"
+# description: "Set up continuous integration and deployment"
+# difficulty: 4
+# min_level: 2
+# required_skills: ["system-ops", "feature-dev"]
+#
+# rooms:
+#   - id: "room-1"
+#     name: "The Config Chamber"
+#     type: "exploration"
+#     description: "Discover existing CI/CD setup and requirements"
+#     assigned_agent: "Explorer"
+#     required_skill: "codebase-exploration"
+#     exit_criteria:
+#       done_when: "Current state documented"
+#       deliverable: "CI requirements doc"
+#     rewards:
+#       xp: 10
+#
+#   - id: "room-2"
+#     name: "The Pipeline Construct"
+#     type: "boss"
+#     description: "Build the actual CI/CD pipeline"
+#     assigned_agent: "Bash"
+#     required_skill: "system-ops"
+#     exit_criteria:
+#       done_when: "Pipeline runs successfully"
+#       deliverable: "Working CI config"
+#     rewards:
+#       xp: 25
+#
+# completion_rewards:
+#   xp_per_agent: 15
+#   skills_unlocked: []
+#   achievements: ["Pipeline Master"]
+# ```

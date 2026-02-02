@@ -1,0 +1,64 @@
+# Party Manager Configuration (v2)
+# Simplified: skills + synergies only (gear/base_stats removed)
+
+version: "2.0.0"
+updated_at: "2026-02-01"
+
+# Success rate calculation (simplified)
+success_formula:
+  description: |
+    success_rate = (
+      skill_coverage * 0.5 +      # How well party skills match task requirements
+      synergy_bonus * 0.3 +       # From synergies.yaml
+      level_factor * 0.2          # Average level vs task difficulty
+    ) * difficulty_modifier
+
+  difficulty_modifiers:
+    1: 1.0
+    2: 0.95
+    3: 0.90
+    4: 0.85
+    5: 0.80
+    6: 0.75
+    7: 0.70
+    8: 0.65
+    9: 0.60
+    10: 0.55
+
+# Party composition rules
+composition:
+  max_party_size: 5
+  min_party_size: 1
+
+  # When to auto-suggest party formation
+  party_threshold:
+    min_difficulty: 2          # Form party for difficulty 2+ (was 3)
+    min_steps: 2               # Form party if task has 2+ parallel steps
+    always_for_dungeons: true  # Always party for dungeons
+    always_for_raids: true     # Always party for raids
+
+# Rescue mission configuration
+rescue:
+  window_hours: 2
+
+  mission_generation:
+    difficulty_reduction: 0.5
+    time_multiplier: 0.5
+    party_size_required: 2
+
+  success_modifiers:
+    bonded_rescuer: +20%
+    mentor_rescuing_student: +30%
+    rival_rescuing_rival: +15%
+
+  rewards:
+    rescuer_xp: 15
+    bond_formed: "brothers_in_arms"
+    rescued_keeps_xp: true
+
+# Notification settings
+notifications:
+  wipe_alert: immediate
+  degradation_warning: hourly
+  rescue_deadline: "30 min before"
+  agent_desire: "session_start"

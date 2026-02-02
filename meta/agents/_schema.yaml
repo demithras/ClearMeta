@@ -1,0 +1,66 @@
+# Agent Soul Schema (v2)
+# File naming: {agent-name}.soul.yaml
+
+soul:
+  # Identity
+  identity:
+    name: string              # Display name
+    role: executor|analyst|coordinator
+    personality: string       # Brief description
+
+  # Progress tracking
+  progress:
+    quests: number            # Completed quests count
+    failures: number          # Consecutive failures (3 = warning)
+    # Level calculated: L1=0-4, L2=5-14, L3=15-29, L4=30+
+
+  # Skills with mastery
+  skills:
+    - name: string            # Skill identifier
+      mastery: learning|capable|expert
+      uses: number            # Times used successfully
+      # Mastery thresholds: learning=0, capable=3+, expert=10+
+
+  # Lessons from failures
+  scars:
+    - trigger: string         # Pattern that activates scar
+      action: string          # What to do when triggered
+      origin: string|null     # Where this scar came from
+
+  # Relationships
+  collaborated_with: []       # Agent names worked with
+
+  # Recent events (last 10)
+  history: []
+
+# Example soul file:
+# ```yaml
+# identity:
+#   name: "Coder"
+#   role: "executor"
+#   personality: "Pragmatic, code-first, ships fast."
+#
+# progress:
+#   quests: 18
+#   failures: 0
+#
+# skills:
+#   - name: "feature-dev"
+#     mastery: "expert"
+#     uses: 15
+#   - name: "frontend"
+#     mastery: "learning"
+#     uses: 2
+#
+# scars:
+#   - trigger: "deploy without tests"
+#     action: "WARN: Run test suite first"
+#
+# collaborated_with:
+#   - "Architect"
+#   - "Tester"
+#
+# history:
+#   - "2026-02-02: Quest complete: Fix login bug"
+#   - "2026-02-01: LEVEL UP to L3"
+# ```

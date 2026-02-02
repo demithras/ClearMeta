@@ -1,0 +1,117 @@
+# Agent Synergies
+# Bonuses when agents work together
+
+version: "1.0.0"
+updated_at: "2026-02-01"
+
+# Pair synergies
+pairs:
+  explorer_architect:
+    agents: [explore, architect]
+    name: "Scout & Strategist"
+    bonus: +15%
+    applies_to: planning_speed
+    reason: "Explorer finds, Architect structures"
+
+  architect_coder:
+    agents: [architect, coder]
+    name: "Blueprint Masters"
+    bonus: +20%
+    applies_to: execution_quality
+    reason: "Clear plan = clean code"
+
+  scholar_explorer:
+    agents: [scholar, explore]
+    name: "Knowledge Seekers"
+    bonus: +25%
+    applies_to: discovery_rate
+    reason: "Knowledge guides exploration"
+
+  coder_tester:
+    agents: [coder, tester]
+    name: "Quality Duo"
+    bonus: +30%
+    applies_to: bug_prevention
+    reason: "Write and verify in tandem"
+
+  designer_coder:
+    agents: [designer, coder]
+    name: "Form & Function"
+    bonus: +20%
+    applies_to: ui_implementation
+    reason: "Design vision executed precisely"
+
+  researcher_scholar:
+    agents: [researcher, scholar]
+    name: "Library Masters"
+    bonus: +25%
+    applies_to: knowledge_acquisition
+    reason: "Find and preserve wisdom"
+
+  messenger_bash:
+    agents: [messenger, bash]
+    name: "Communication Pipeline"
+    bonus: +15%
+    applies_to: notification_speed
+    reason: "Execute and report seamlessly"
+
+  browser_coder:
+    agents: [browser, coder]
+    name: "Web Builders"
+    bonus: +20%
+    applies_to: automation_reliability
+    reason: "Browser navigates, Coder scripts"
+
+  browser_explorer:
+    agents: [browser, explorer]
+    name: "Web Scouts"
+    bonus: +15%
+    applies_to: site_discovery
+    reason: "Explore sites, automate patterns"
+
+# Negative synergies (conflicts)
+conflicts:
+  coder_coder:
+    agents: [coder, coder]
+    name: "Merge Conflict"
+    penalty: -10%
+    applies_to: collaboration
+    reason: "Two coders = style wars"
+
+  architect_architect:
+    agents: [architect, architect]
+    name: "Design by Committee"
+    penalty: -15%
+    applies_to: decision_speed
+    reason: "Too many planners, no action"
+
+# Triple synergies
+triples:
+  golden_triangle:
+    agents: [explore, architect, coder]
+    name: "Golden Triangle"
+    bonus: +30%
+    applies_to: overall
+    reason: "Scout, plan, execute — perfect loop"
+
+  knowledge_engine:
+    agents: [researcher, scholar, explore]
+    name: "Knowledge Engine"
+    bonus: +35%
+    applies_to: learning
+    reason: "Find, explore, document — nothing forgotten"
+
+  quality_chain:
+    agents: [architect, coder, tester]
+    name: "Quality Chain"
+    bonus: +40%
+    applies_to: code_quality
+    reason: "Plan, build, verify — bugs fear this"
+
+# Full party bonus
+full_party:
+  threshold: 5  # agents needed
+  name: "Fellowship Assembled"
+  bonus: +10%
+  applies_to: all_stats
+  reason: "Together we are stronger"

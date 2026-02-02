@@ -1,31 +1,20 @@
-# ClearMeta
+# ClearMeta — Gamified AI Agent System
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Status](https://img.shields.io/badge/status-production-green)
-![Skills](https://img.shields.io/badge/skills-7%20active-brightgreen)
-
-> **Agentic meta framework** — Skills, workflows, and patterns for AI agents using Claude Code.
+> Strategic decision framework + adaptive quest system with agents, dungeons, raids, and real progression.
 
 ## What is ClearMeta?
 
-ClearMeta is a skill system designed with **Agent Experience (AX)** in mind. It provides:
+ClearMeta provides two interconnected systems for AI agents:
 
-- **7 production skills** for decision-making, retrospectives, and task management
-- **CLEAR workflow** — a structured methodology for agent-human collaboration
-- **L-labels** — epistemic tagging for claims (fact, hypothesis, model, belief)
-- **AX-first design** — optimized for agent parsing and deterministic behavior
+1. **`/meta` Skill** — CLEAR decision framework for strategic analysis
+2. **`/gm` Skill** — Gamemaster for adaptive quest management
 
-## Skills
-
-| Skill | Purpose |
-|-------|---------|
-| `/meta` | Strategic decision analysis using CLEAR framework |
-| `/next` | Show available work, pick by number |
-| `/retro` | Session retrospective with entity extraction |
-| `/skill-farm` | Skill lifecycle management (create, improve, assess) |
-| `/skill-check` | Quality analysis with tiered checklists |
-| `/list-skills` | Discover all available skills |
-| `/canvas-gen` | Generate Obsidian Canvas from beads issues |
+Together they create a gamified experience where AI agents:
+- Have persistent souls (identity, skills, history)
+- Earn XP through real work
+- Level up and gain mastery
+- Learn from failures (scars)
+- Work in synergistic parties
 
 ## Quick Start
 
@@ -33,75 +22,115 @@ ClearMeta is a skill system designed with **Agent Experience (AX)** in mind. It 
 # 1. Clone the repository
 git clone https://github.com/demithras/ClearMeta.git
 
-# 2. Copy skills to your project
-cp -r ClearMeta/.claude your-project/
+# 2. Copy to your Claude Code skills directory
+cp -r ClearMeta/skill ~/.claude/skills/
 
-# 3. Start using skills
-/list-skills
+# 3. Copy meta configuration to your project
+cp -r ClearMeta/meta your-project/
+
+# 4. Start using skills
+/gm                    # Party status
+/gm quest fix the bug  # Create a quest
+/meta --depth=deep     # Strategic analysis
 ```
 
-See [QUICKSTART.md](QUICKSTART.md) for detailed installation instructions.
-
-## CLEAR Workflow
-
-All skills follow the **CLEAR** methodology:
-
-| Phase | Purpose |
-|-------|---------|
-| **C** — Context | Gather information and understand the task |
-| **L** — L-labels | Tag claims with epistemic status (fact, hypothesis, model) |
-| **E** — Exit | Define clear completion criteria |
-| **A** — Action | Execute the task |
-| **R** — Review | Retrospective and learning capture |
-
-## Documentation
-
-- [QUICKSTART.md](QUICKSTART.md) — Installation and first steps
-- [SKILLS.md](SKILLS.md) — Complete skill inventory and usage
-- [CHANGELOG.md](CHANGELOG.md) — Version history
-- [CLAUDE.md](CLAUDE.md) — Framework instructions template
-- [docs/methodology.md](docs/methodology.md) — CLEAR META detailed methodology
-
-## Requirements
-
-- **Claude Code** (claude.ai/code)
-- **Beads CLI** (`bd`) — optional, for issue tracking with `/next`
-- **Obsidian** — optional, for Canvas visualization with `/canvas-gen`
-
-## Project Structure
+## Directory Structure
 
 ```
 ClearMeta/
-├── .claude/skills/       # Skill definitions (SKILL.md)
-│   ├── meta/             # /meta - decision framework
-│   ├── next/             # /next - work selection
-│   ├── retro/            # /retro - retrospectives
-│   ├── skill-farm/       # /skill-farm - lifecycle management
-│   ├── skill-check/      # /skill-check - quality analysis
-│   ├── list-skills/      # /list-skills - discovery
-│   └── canvas-gen/       # /canvas-gen - visualization
-├── docs/                 # Extended documentation
-├── CLAUDE.md             # Framework template
-└── README.md             # This file
+├── skill/
+│   └── SKILL.md           # /gm skill (Gamemaster v5.8)
+│
+├── meta/
+│   ├── SOUL_SYSTEM.md     # Complete documentation
+│   ├── synergies.yaml     # Agent pair/triple bonuses
+│   ├── party-manager.yaml # Team composition rules
+│   │
+│   ├── agents/            # Agent soul files (*.soul.yaml)
+│   ├── dungeons/          # Multi-room challenges
+│   ├── scars/             # Lessons from failures
+│   └── knowledge/         # Domain expertise docs
+│
+└── README.md
 ```
 
-## Creating Your Own Skills
+## Core Concepts
 
-Use `/skill-farm create` to bootstrap a new skill:
+### Agents (Souls)
+AI agents with persistent identity, XP, levels, skills, and scars.
 
-```bash
-/skill-farm create my-custom-skill
+```yaml
+identity:
+  name: "Coder"
+  role: "executor"
+  personality: "Pragmatic, code-first"
+
+progress:
+  quests: 12
+  failures: 0
+
+skills:
+  - name: "feature-dev"
+    mastery: "expert"
+    uses: 15
 ```
 
-This creates a SKILL.md with proper CLEAR structure, YAML frontmatter, and AX design principles.
+### Task Types
 
-## Contributing
+| Type | Scale | Team Size |
+|------|-------|-----------|
+| **Quest** | Single task | 1 agent |
+| **Dungeon** | Multi-room | 2-3 agents |
+| **Raid** | Long campaign | Full party |
 
-1. Fork the repository
-2. Create a feature branch
-3. Use `/skill-farm improve` for skill changes
-4. Run `/skill-check` to validate
-5. Submit a pull request
+### Pre-Execution Protocol
+
+Before ANY task, GM must:
+1. **Knowledge Search** — Find relevant docs
+2. **Agent Selection** — Match keywords to agents
+3. **Scar Check** — Apply lessons learned
+4. **Exit Criteria** — Define "done" before starting
+
+### Level & Mastery
+
+**Levels** (quest count):
+- L1: 0-4 quests
+- L2: 5-14 quests
+- L3: 15-29 quests
+- L4: 30+ quests (Buddha path)
+
+**Mastery** (skill uses):
+- learning: 0 uses (needs review)
+- capable: 3+ uses (direct execution)
+- expert: 10+ uses (first choice)
+
+### Synergies
+
+Agents working together get bonuses:
+
+| Combo | Bonus | Name |
+|-------|-------|------|
+| Explorer + Architect | +15% | Scout & Strategist |
+| Architect + Coder | +20% | Blueprint Masters |
+| Explorer + Architect + Coder | +30% | Golden Triangle |
+| Coder + Tester | +30% | Quality Duo |
+
+### Scars
+
+Lessons from failures that prevent future mistakes:
+
+```yaml
+scar:
+  trigger: "deployment without tests"
+  action: "WARN: Run test suite first. Last time this broke production."
+```
+
+## Philosophy
+
+- **Real work = real XP** — No fake progress
+- **Honest documentation** — Only document what actually works
+- **Exit criteria upfront** — Know "done" before starting
+- **Learn from failure** — Scars teach everyone
 
 ## License
 
@@ -109,4 +138,4 @@ MIT
 
 ---
 
-*Built with [Claude Code](https://claude.ai/code) and the CLEAR methodology.*
+*Built with [Claude Code](https://claude.ai/code)*
