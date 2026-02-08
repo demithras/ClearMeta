@@ -1,12 +1,15 @@
 ---
 name: meta
-version: 3.0.0
+version: 3.1.0
 description: "Strategic decision analysis using CLEAR META framework. Use for architecture decisions, technology selection, strategic trade-offs."
 allowed-tools: [Read, Glob, Grep, Bash, WebSearch, WebFetch, Task, TaskCreate, TaskUpdate, TaskList]
 lifecycle:
   status: active
   created_at: "2026-01-21T00:00:00Z"
 history:
+  - version: "3.1.0"
+    date: "2026-02-08"
+    changes: "Added --dual flag: self-ensemble analysis (context-rich + fresh-eyes + merge). Science: MPSC +23% comprehensiveness."
   - version: "3.0.0"
     date: "2026-01-26"
     changes: "Major simplification: 445 → ~100 lines. Removed multi-agent orchestration (Claude handles natively). Kept CLEAR phases, L-labels, state blocks."
@@ -24,6 +27,7 @@ history:
 /meta <question>               # Auto-selects depth
 /meta --depth=quick <question> # Force quick (~30s)
 /meta --depth=deep <question>  # Force deep analysis
+/meta --dual <question>        # Self-ensemble: two perspectives + merge
 /meta --plan "<criteria>"      # Exit criteria → task plan
 ```
 
@@ -96,6 +100,7 @@ history:
 | Flag | Description |
 |------|-------------|
 | `--depth=quick\|deep\|comparative` | Force depth |
+| `--dual` | Self-ensemble: run with full context AND fresh eyes, then merge |
 | `--plan` | Convert exit criteria to task plan |
 | `--persist` | Create Beads issues (with --plan) |
 
@@ -111,6 +116,11 @@ Every invocation ends with:
 
 **R○ pending** is normal — R✓ requires `/retro` invocation.
 
+When `--dual` is used:
+```
+📋 CLEAR: C✓ L✓ E✓ A✓ R○ | DUAL: P1✓ P2✓ M✓ | Next: [action]
+```
+
 **State block** (for agent continuity):
 ```
 <!-- meta:state
@@ -120,6 +130,74 @@ clear: {C: done, L: done, E: done, A: done, R: pending}
 next: "implement recommendation"
 /meta:state -->
 ```
+
+---
+
+## Self-Ensemble: `--dual` Mode
+
+When `--dual` flag is present, run a 3-pass analysis to reduce blind spots:
+
+### Pass 1: Context-Rich Analysis (default CLEAR)
+
+Run the standard CLEAR phases (C-L-E-A) using all available project context, conversation history, and codebase knowledge. This is the normal `/meta` flow.
+
+Save: `pass1_recommendation`, `pass1_options`, `pass1_claims`.
+
+### Pass 2: Fresh-Eyes Analysis
+
+Launch a sub-agent with **zero project context** to analyze the same question from first principles:
+
+```
+Task(
+  subagent_type = "general-purpose",
+  model = "sonnet",
+  description = "Fresh-eyes CLEAR analysis",
+  prompt = """You are a strategic analyst doing a CLEAR META decision analysis.
+  You have NO prior context about the system or project.
+  Analyze from first principles only. Use WebSearch if needed.
+
+  Question: {question}
+
+  Produce:
+  1. Context summary (C)
+  2. Key claims with confidence labels: fact/model/hypothesis/heuristic/belief (L)
+  3. Exit criteria (E)
+  4. 2-4 options with MetaScore (0-100) for each (A)
+     MetaScore = (feasibility*0.3 + value*0.3 + (1-risk)*0.2 + (1-complexity)*0.2) * 100
+  5. Your recommendation with rationale
+
+  Format as structured markdown with ## headers."""
+)
+```
+
+### Pass 3: Merge
+
+Compare both analyses and produce a synthesis:
+
+```markdown
+## Dual-Perspective Synthesis
+
+**Agreements** (high confidence - both perspectives converge):
+- [points where both analyses agree]
+
+**Disagreements** (investigate - different biases surface):
+- Pass 1 (context-rich): [claim/recommendation]
+- Pass 2 (fresh eyes): [different claim/recommendation]
+- Resolution: [which is more likely correct and why]
+
+**Unique Insights**:
+- Only Pass 1 found: [leveraging deep system knowledge]
+- Only Pass 2 found: [fresh perspective, no anchoring]
+
+**Enriched Recommendation**: [final recommendation incorporating both]
+**Confidence**: [higher/lower than single-pass, with reason]
+```
+
+### Why This Works
+
+The context-rich pass leverages deep project knowledge but is prone to **anchoring bias** - it over-indexes on what it already knows. The fresh-eyes pass starts from scratch and catches things the first pass assumed away. Merging the two produces more comprehensive analysis than either alone.
+
+Based on Multi-Perspective Self-Consistency (MPSC) research: ensemble diversity from different reasoning contexts improves comprehensiveness by ~23%.
 
 ---
 
